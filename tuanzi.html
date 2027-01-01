@@ -1,0 +1,3374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8ed">
+  <meta name="description" content="来团子的游戏屋，和小橘猫玩石头剪刀布、算命大师、井字棋和围棋。">
+  <title>团子的游戏屋</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHRpdGxlPuWbouWtkDwvdGl0bGU+CiAgPHBhdGggZmlsbD0iI2ZmYjQ2YiIgc3Ryb2tlPSIjNTczNzI1IiBzdHJva2Utd2lkdGg9IjIiCiAgICAgICAgZD0iTTIuNSAxM1ExIDEgNC41IDIuNVE4IDQgMTEgN1ExNiA2IDIxIDdRMjQgNCAyNy41IDIuNVEzMSAxIDI5LjUgMTNRMzEgMTYgMzEgMTlDMzEgMjYgMjUgMzAgMTYgMzBTMSAyNiAxIDE5UTEgMTYgMi41IDEzWiIvPgogIDxwYXRoIGZpbGw9IiNlZjg4N2IiIGQ9Ik01IDZMOSA5TDUgMTJaTTI3IDZMMjMgOUwyNyAxMloiLz4KICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNjNjZhMzgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIgogICAgICAgIGQ9Ik0xMiA4LjVMMTMgMTFNMTYgOFYxMk0yMCA4LjVMMTkgMTEiLz4KICA8cGF0aCBmaWxsPSIjZmZmMGQzIiBkPSJNNCAyMkM0IDE3IDEyIDIxIDE2IDIxUzI4IDE3IDI4IDIyQzI4IDMwIDQgMzAgNCAyMloiLz4KICA8ZyBmaWxsPSIjZWU5MTgwIj4KICAgIDxlbGxpcHNlIGN4PSI2IiBjeT0iMjEiIHJ4PSIyLjQiIHJ5PSIxLjUiLz4KICAgIDxlbGxpcHNlIGN4PSIyNiIgY3k9IjIxIiByeD0iMi40IiByeT0iMS41Ii8+CiAgPC9nPgogIDxnIGZpbGw9IiM1NzM3MjUiPgogICAgPGVsbGlwc2UgY3g9IjEwIiBjeT0iMTciIHJ4PSIyIiByeT0iMi42Ii8+CiAgICA8ZWxsaXBzZSBjeD0iMjIiIGN5PSIxNyIgcng9IjIiIHJ5PSIyLjYiLz4KICAgIDxwYXRoIGQ9Ik0xNCAyMEgxOFExNiAyNCAxNCAyMFoiLz4KICA8L2c+CiAgPHBhdGggZD0iTTEyIDIzUTE0IDI2IDE2IDIzUTE4IDI2IDIwIDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiM1NzM3MjUiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==">
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #432a20;
+  --muted: #745347;
+  --cream: #fff8ed;
+  --surface: #fffdf7;
+  --orange: #a64229;
+  --teal: #315b51;
+  --ttt-blue: #2565ae;
+  --ttt-red: #b93545;
+  --peach: #ffdac0;
+  --line: #e9cdb9;
+  --display: "Hiragino Sans GB", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --body: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --mono: "Avenir Next", "Century Gothic", sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden], .symbols { display: none !important; }
+
+body {
+  margin: 0;
+  min-width: 280px;
+  color: var(--ink);
+  background-color: var(--cream);
+  background-image: radial-gradient(#be75451c .8px, transparent .8px), radial-gradient(ellipse at 100% 0, #ffecd7, transparent 65%);
+  background-size: 15px 15px, auto;
+  font: 1rem/1.55 var(--body);
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid #545283; outline-offset: 4px; }
+button:disabled { cursor: default; }
+h1, h2, p, dl, dd { margin: 0; }
+h1, h2 { font-family: var(--display); }
+svg { display: block; }
+.wrap { width: min(1056px, calc(100% - 64px)); margin-inline: auto; }
+
+.masthead {
+  min-height: 96px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand {
+  background: none;
+  border: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  font-size: 1.17rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: var(--orange);
+  color: #fff8ed;
+  transform: rotate(-8deg);
+}
+
+.brand-mark svg { width: 27px; height: 27px; }
+.brand small, .section-label {
+  font-family: var(--mono);
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.brand small { display: block; margin-top: 6px; font-size: .62rem; color: var(--orange); }
+
+.rules-button, .tag, .play-pill, .nameplate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.rules-button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 8px 14px;
+  font-size: .875rem;
+}
+.rules-button:hover { background: #ffe9d7; }
+.rules-button span {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  line-height: 1;
+  font: 700 .75rem var(--mono);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  min-height: 402px;
+  border: 1px solid #e8b495;
+  border-radius: 34px;
+  overflow: hidden;
+  background: #fff1de;
+  box-shadow: 0 7px 0 #f1d6c1;
+}
+
+.stage-copy {
+  padding: 40px 18px 40px 48px;
+  align-self: center;
+  position: relative;
+  z-index: 1;
+}
+
+.tag {
+  color: #883a25;
+  padding: 5px 12px;
+  background: #ffdec5;
+  font-size: .875rem;
+  margin-bottom: 18px;
+}
+.tag svg, .nameplate svg { width: 16px; height: 16px; }
+
+h1 {
+  font-size: clamp(2.9rem, 5.9vw, 4.8rem);
+  font-weight: 900;
+  letter-spacing: -.08em;
+  line-height: 1.13;
+}
+h1:focus { outline: none; }
+h1 span { color: var(--orange); }
+.intro { margin-top: 20px; font-size: 1.05rem; color: var(--muted); font-weight: 650; }
+
+[data-game="lobby"] .stage-copy { padding-block: 26px; }
+[data-game="lobby"] .tag { margin-bottom: 10px; }
+[data-game="lobby"] .intro { margin-top: 10px; }
+[data-game="lobby"] .bubble { top: 12px; max-width: 92%; }
+.care {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 10px;
+  max-width: 308px;
+  margin-top: 18px;
+  font-size: .92rem;
+  font-weight: 750;
+}
+.fullness, .care button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fullness { grid-column: 1 / -1; color: var(--orange); }
+.fullness-bar { display: flex; flex: 1; gap: 4px; }
+.fullness-bar span {
+  flex: 1;
+  height: 14px;
+  border-radius: 6px;
+  border: 1px solid #dcaa86;
+  background: var(--surface);
+  transition: background .2s;
+}
+.fullness-bar .filled { background: #ff994b; border-color: #c56131; }
+#fullness-count { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.care button {
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 1px solid var(--orange);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--orange);
+  box-shadow: 0 3px 0 #e7b191;
+}
+.care svg { width: 22px; height: 22px; }
+#feed-button { background: var(--orange); color: var(--surface); }
+.care button:enabled:hover { transform: translateY(-2px); }
+.care button:enabled:active { transform: translateY(2px); box-shadow: none; }
+#feed-button:disabled {
+  color: var(--muted);
+  background: #f1decb;
+  border-color: #d8bda8;
+  box-shadow: none;
+}
+#feed-button:disabled circle { fill: #f1decb; }
+
+.stage-art {
+  min-width: 0;
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 9px 8px 22px;
+  background: radial-gradient(ellipse at 57% 56%, #ffcb9a, #ffdbc4 78%);
+  border-radius: 42% 0 0 41% / 100% 0 0 100%;
+}
+[data-game="fortune"].stage {
+  border-color: #a8c2ac;
+  background: #f2f3df;
+  box-shadow: 0 7px 0 #d9dfc9;
+}
+[data-game="fortune"] .stage-art { background: radial-gradient(ellipse at 57% 56%, #f5dfad, #d6e8d9 78%); }
+[data-game="fortune"] h1 span { color: var(--teal); }
+[data-game="fortune"] .tag { color: var(--teal); background: #dce9d9; }
+.cat-art { width: min(100%, 490px); height: auto; overflow: visible; }
+.bubble {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  top: 24px;
+  right: 25px;
+  max-width: 70%;
+  background: var(--surface);
+  border: 1px solid #a66a51;
+  border-radius: 17px 17px 17px 3px;
+  padding: 8px 14px;
+  box-shadow: 2px 3px 0 #bd76504a;
+  font-size: .9rem;
+  font-weight: 750;
+}
+.nameplate {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  border: 1px solid #a85c41;
+  background: #fff0cb;
+  padding: 3px 12px;
+  color: #76412d;
+  font-size: .81rem;
+  box-shadow: 2px 2px 0 #a85c4133;
+}
+.face { display: none; }
+[data-mood="happy"] .face-happy, [data-mood="smug"] .face-smug,
+[data-mood="sad"] .face-sad, [data-mood="draw"] .face-draw { display: inline; }
+.cat-head { transform-box: fill-box; transform-origin: 50% 72%; transition: transform .25s ease-out; }
+.ears-down, [data-mood="sad"] .ears-up { display: none; }
+[data-mood="sad"] .ears-down { display: inline; }
+.tail { transform-origin: 66% 81%; animation: flick 3.5s ease-in-out infinite; }
+[data-mood="sad"] .cat-head { transform: translateY(6px) rotate(-7deg); }
+[data-mood="smug"] .cat-head { transform: translateY(-9px) rotate(8deg); }
+[data-mood="draw"] .cat-head { transform: rotate(-10deg); }
+@keyframes flick {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(-10deg); }
+}
+
+.lower { margin-top: 32px; }
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--orange);
+  font-size: .7rem;
+}
+.section-label i { width: 28px; height: 1px; background-color: #ba755e; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.82rem); line-height: 1.3; letter-spacing: -.035em; margin-block: 4px 14px; }
+.menu-grid, .choices { display: grid; gap: 14px; }
+.menu-grid { grid-template-columns: 1.25fr 1fr; }
+
+.game-card {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid #ce9379;
+  border-radius: 22px;
+  box-shadow: 0 4px 0 #ecc9b5;
+  padding: 14px;
+  min-height: 92px;
+  transition: transform .18s, box-shadow .18s, background .18s;
+}
+button.game-card:hover { transform: translateY(-3px); box-shadow: 0 7px 0 #ecc9b5; background: #fff0e1; }
+button.game-card:active { transform: translateY(2px); box-shadow: 0 2px 0 #ecc9b5; }
+.menu-icon {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  background: #ffdfca;
+  border-radius: 16px;
+}
+.menu-icon svg { width: 41px; height: 41px; }
+.game-info { min-width: 0; flex: 1; }
+.game-info strong { display: block; font-size: 1.08rem; }
+.game-info > span { display: block; color: var(--muted); font-size: .875rem; margin-top: 2px; }
+.play-pill { background: var(--orange); color: #fffaf4; padding: 7px 14px; border: 0; font-size: .875rem; }
+.game-card.fortune-game {
+  background: #f5f8ee;
+  border-color: #92ab99;
+  box-shadow: 0 4px 0 #d0dfd3;
+}
+.fortune-game .menu-icon { background: #dfede0; }
+.fortune-game .play-pill, .fortune-form .play-pill, .fortune-restart { background: var(--teal); }
+button.fortune-game:hover { background: #eaf3e8; box-shadow: 0 7px 0 #d0dfd3; }
+button.fortune-game:active { box-shadow: 0 2px 0 #d0dfd3; }
+
+.game-card.ttt-game {
+  background: #f4f7fd;
+  border-color: #9fb4d1;
+  box-shadow: 0 4px 0 #d7e2f2;
+}
+.ttt-game .menu-icon { background: #e0ebfb; }
+.ttt-game .play-pill, .ttt-actions .play-pill { background: var(--ttt-blue); }
+button.ttt-game:hover { background: #e9f1ff; box-shadow: 0 7px 0 #d7e2f2; }
+button.ttt-game:active { box-shadow: 0 2px 0 #d7e2f2; }
+
+.game-card.go-game {
+  background: #fff5e6;
+  border-color: #b69368;
+  box-shadow: 0 4px 0 #e8d6b7;
+}
+.go-game .menu-icon { background: #f1dfbd; }
+.go-game .play-pill, .go-actions .play-pill { background: #6b4b32; }
+button.go-game:hover { background: #feecd2; box-shadow: 0 7px 0 #e8d6b7; }
+button.go-game:active { box-shadow: 0 2px 0 #e8d6b7; }
+
+[data-game="go"].stage {
+  min-height: 0;
+  background: #f8edd4;
+  border-color: #c5a377;
+  box-shadow: 0 7px 0 #e8d6b7;
+}
+[data-game="go"] .stage-art { background: radial-gradient(ellipse at 56% 55%, #f2ba82, #efddbb 80%); }
+[data-game="go"] h1 span, #go-setup .section-label, .go-dialog .section-label { color: #6b4b32; }
+[data-game="go"] .tag { color: #694831; background: #f1ddba; }
+[data-game="go"] .cat-art { width: min(82%, 300px); }
+#go-setup-title:focus { outline: none; }
+.go-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.go-pick {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 3vw, 16px);
+  min-height: 64px;
+  padding: 10px clamp(10px, 3vw, 20px);
+  border: 1px solid #b69368;
+  border-radius: 16px;
+  background: #fff5e6;
+  text-align: left;
+  font-weight: 800;
+}
+.go-pick:hover { background: #feecd2; }
+.go-pick small { display: block; color: var(--muted); font-weight: 650; }
+.go-stone {
+  display: none;
+  flex: none;
+  width: 32px;
+  aspect-ratio: 1;
+  border: 1px solid #563f31;
+  border-radius: 50%;
+}
+.go-stone[data-color="black"] {
+  display: block;
+  background: radial-gradient(circle at 35% 25%, #655955, #282221 65%);
+}
+.go-stone[data-color="white"] {
+  display: block;
+  background: radial-gradient(circle at 35% 25%, #fff, #eee3d6 72%);
+}
+
+html:has(.go-dialog[open]) { overflow: hidden; }
+dialog.go-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(14px, 3vw, 34px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse at 80% 10%, #f5e3c4, #fff8e9 65%);
+  box-shadow: none;
+}
+.go-dialog-head, .go-table { width: min(100%, 1320px); margin-inline: auto; }
+.go-dialog-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.go-table {
+  display: grid;
+  grid-template-columns: minmax(180px, 290px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(14px, 4vw, 50px);
+}
+.go-options { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 750; }
+.go-options + .go-options { margin-top: 8px; }
+.go-options select {
+  min-height: 40px;
+  padding-inline: 8px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid #b69368;
+  border-radius: 8px;
+  font: inherit;
+}
+.go-difficulty-hint { margin-top: 5px; color: var(--muted); font-size: .82rem; }
+.go-scores { display: grid; gap: 6px; margin-block: 12px; }
+.go-score {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px;
+  border: 1px solid #dfc9a8;
+  border-radius: 11px;
+  background: #fffdf7;
+}
+.go-score .go-stone { width: 20px; }
+.go-score strong { font-size: .875rem; }
+.go-score p { font-size: .8rem; color: var(--muted); }
+.go-status { min-height: 2.9em; font-weight: 800; }
+.go-actions { margin-top: 8px; }
+.go-actions button { min-height: 42px; }
+
+.go-board {
+  display: grid;
+  grid-template: repeat(var(--go-size), minmax(0, 1fr)) / repeat(var(--go-size), minmax(0, 1fr));
+  justify-self: center;
+  width: min(100%, max(320px, calc(100dvh - 9rem)));
+  aspect-ratio: 1;
+  padding: clamp(5px, 1.3vw, 12px);
+  border: 1px solid #b18450;
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(5deg, transparent 0 9px, #95643d14 10px 11px),
+    linear-gradient(135deg, #f5d6a1, #dfad72);
+}
+.go-point {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.go-point[aria-disabled="true"] { cursor: default; }
+.go-point:focus-visible { outline-offset: -2px; z-index: 1; }
+.go-point::before, .go-point::after { content: ""; position: absolute; background: #715035; pointer-events: none; }
+.go-point::before { inset-inline: 0; top: 50%; height: 1px; }
+.go-point::after { inset-block: 0; left: 50%; width: 1px; }
+.go-point.go-left::before { left: 50%; }
+.go-point.go-right::before { right: 50%; }
+.go-point.go-top::after { top: 50%; }
+.go-point.go-bottom::after { bottom: 50%; }
+.go-point[aria-disabled="false"]:hover { background: #fff7d870; }
+.go-point .go-stone { position: relative; z-index: 1; width: 79%; pointer-events: none; }
+.go-point[data-last] .go-stone { outline: 2px solid #dc8a4e; outline-offset: -4px; }
+
+[data-game="ttt"].stage {
+  min-height: 0;
+  background: #edf3ff;
+  border-color: #aebfda;
+  box-shadow: 0 7px 0 #dce4f1;
+}
+[data-game="ttt"] .stage-copy { padding-block: 24px; }
+[data-game="ttt"] .stage-art { background: radial-gradient(ellipse at 57% 56%, #ffe0b8, #d8e7ff 78%); }
+[data-game="ttt"] .cat-art { width: min(82%, 290px); }
+[data-game="ttt"] .bubble { top: 12px; }
+[data-game="ttt"] .tag { color: #244d81; background: #dce9ff; }
+[data-game="ttt"] h1 { font-size: clamp(2.25rem, 4.8vw, 3.75rem); }
+[data-game="ttt"] h1 span, #ttt-game .section-label { color: var(--ttt-blue); }
+#ttt-title:focus { outline: none; }
+
+.ttt-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 4vw, 46px);
+  padding: clamp(14px, 3vw, 32px);
+  background: #f3f7fe;
+  border: 1px solid #aebfda;
+  border-radius: 24px;
+  box-shadow: 0 4px 0 #dce4f1;
+}
+.ttt-picker { display: grid; gap: 10px; }
+.ttt-picker p { font-weight: 800; }
+.ttt-pick {
+  --mark-size: 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(100%, 250px);
+  min-height: 54px;
+  padding: 8px 14px;
+  border: 1px solid #b4c7e1;
+  border-radius: 14px;
+  background: #fcfdff;
+  text-align: left;
+  font-weight: 800;
+}
+.ttt-pick:hover { background: #e0ebfb; }
+.ttt-pick small { display: block; color: var(--muted); font-weight: 650; }
+.ttt-sides { font-size: .875rem; color: #405574; }
+.ttt-status {
+  margin-top: 6px;
+  color: #233e64;
+  font-size: clamp(1.05rem, 2.7vw, 1.42rem);
+  font-weight: 850;
+}
+.ttt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; }
+.ttt-actions button { min-height: 44px; }
+
+.ttt-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  justify-self: center;
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+  background: #fffdf7;
+  border-radius: 12px;
+}
+.ttt-cell {
+  --mark-size: clamp(28px, 9vw, 58px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.ttt-cell:nth-child(-n + 6) { border-bottom: 3px solid #596b89; }
+.ttt-cell:not(:nth-child(3n)) { border-right: 3px solid #596b89; }
+.ttt-cell[aria-disabled="true"] { cursor: default; }
+.ttt-cell[aria-disabled="false"]:hover { background: #e7efff; }
+.ttt-cell:focus-visible { outline-offset: -6px; }
+.ttt-cell[data-winning] { background: #ffedaf; }
+
+.ttt-mark {
+  display: none;
+  position: relative;
+  flex: none;
+  width: var(--mark-size);
+  height: var(--mark-size);
+}
+.ttt-mark:is([data-mark="o"], [data-mark="x"]) { display: block; }
+.ttt-cell .ttt-mark:is([data-mark="o"], [data-mark="x"]) {
+  animation: outcome-pop 220ms cubic-bezier(.13, .88, .33, 1.35) both;
+}
+.ttt-mark[data-mark="o"] {
+  border: max(4px, calc(var(--mark-size) * .13)) solid var(--ttt-blue);
+  border-radius: 50%;
+}
+.ttt-mark[data-mark="x"]::before, .ttt-mark[data-mark="x"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: max(4px, calc(var(--mark-size) * .14));
+  border-radius: 999px;
+  background: var(--ttt-red);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.ttt-mark[data-mark="x"]::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+.fortune-subject {
+  margin-top: 14px;
+  font-size: .95rem;
+  color: var(--teal);
+}
+.fortune-subject q { display: block; font-size: 1.2rem; font-weight: 800; overflow-wrap: anywhere; }
+.fortune-form, .fortune-prompt {
+  border: 1px solid #a9bca5;
+  border-radius: 20px;
+  background: #f5f8ee;
+  padding: 16px 20px;
+}
+.fortune-form label { display: block; margin-bottom: 6px; color: var(--teal); font-weight: 750; }
+.fortune-fields { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.fortune-fields input {
+  flex: 1 0 min(100%, 215px);
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid #a9bca5;
+  border-radius: 10px;
+  font: inherit;
+}
+.fortune-fields input:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.fortune-form p { margin-top: 8px; color: var(--muted); font-size: .875rem; }
+.fortune-prompt { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding: 8px 14px; }
+.fortune-prompt svg { flex: none; width: 45px; height: 45px; }
+.fortune-prompt span { display: block; font-size: .875rem; color: var(--muted); }
+.fortune-prompt strong { display: block; font-size: 1.2rem; color: var(--teal); }
+.match-bottom:has(.fortune-restart:not([hidden])) { flex-wrap: wrap; }
+.match-bottom:has(.fortune-restart:not([hidden])) #result {
+  color: var(--teal);
+  font-weight: 800;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.scoreboard {
+  margin-top: 21px;
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.scoreboard div { min-width: 63px; display: flex; flex-direction: column-reverse; text-align: center; padding: 5px 13px; }
+.scoreboard div + div { border-left: 1px solid var(--line); }
+.scoreboard dt { font-size: .813rem; color: var(--muted); }
+.scoreboard dd { font: 800 1.6rem/1.15 var(--mono); font-variant-numeric: tabular-nums; }
+.match-top, .match-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.text-button {
+  border: 0;
+  background: none;
+  padding: 5px 0;
+  color: var(--orange);
+  font-size: .875rem;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+  white-space: nowrap;
+}
+.text-button:disabled { opacity: .6; text-decoration: none; }
+.choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.choice {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 9px;
+  min-height: 80px;
+  background: var(--chip);
+  border: 1px solid var(--chip-border);
+  border-radius: 20px;
+  box-shadow: 0 4px 0 var(--chip-border);
+  font-weight: 800;
+  font-size: 1.06rem;
+  transition: transform .16s, box-shadow .16s;
+}
+.choice svg { width: 54px; height: 54px; }
+.choice.rock { --chip: #eeeaf7; --chip-border: #c7bad8; }
+.choice.scissors { --chip: #ffe1d7; --chip-border: #e5a89b; }
+.choice.paper { --chip: #e3f0e5; --chip-border: #adc7b2; }
+.choice:hover { transform: translateY(-3px); box-shadow: 0 7px 0 var(--chip-border); }
+.choice:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--chip-border); }
+.match-bottom { margin-top: 13px; }
+#result { font-size: .94rem; color: var(--muted); }
+
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 30px;
+  padding: 15px 0 23px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .813rem;
+}
+.footer svg { width: 17px; height: 17px; color: var(--orange); transform: rotate(-16deg); }
+
+dialog {
+  color: var(--ink);
+  width: min(410px, calc(100% - 32px));
+  background: var(--cream);
+  border: 1px solid #ce9379;
+  border-radius: 24px;
+  padding: 26px;
+  box-shadow: 0 7px 0 #a96953;
+}
+dialog::backdrop { background: #3b201963; }
+dialog form { margin-top: 18px; }
+#rules h3 { margin-block: 13px 3px; font-size: 1rem; }
+
+.duel {
+  width: min(590px, calc(100% - 24px));
+  padding: clamp(12px, 3vw, 24px);
+  text-align: center;
+  background: radial-gradient(ellipse at top, #fff9ed, #ffe8d5);
+}
+.duel::backdrop { background: #382119ad; }
+.duel-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 25px);
+  margin-bottom: 12px;
+}
+.duel-caption { text-align: left; }
+.duel h2 { margin: 0 0 3px; }
+#duel-reaction { color: var(--muted); font-size: .875rem; font-weight: 650; }
+.duel-portrait {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(68px, 18vw, 98px);
+  aspect-ratio: 1;
+  padding: 4px;
+  border-radius: 50%;
+  border: 1px solid #df9e79;
+  background: #ffdbb7;
+  box-shadow: 0 3px 0 #e9b68f;
+}
+.duel-portrait svg { width: 100%; height: auto; overflow: visible; }
+.game-title { display: flex; align-items: center; gap: 6px; }
+.game-title .game-portrait {
+  flex: none;
+  width: clamp(32px, 10vw, 48px);
+  aspect-ratio: 1;
+  overflow: visible;
+}
+.duel canvas { width: 100%; height: auto; border-radius: 18px; }
+.duel-summary { min-height: 66px; margin-top: 8px; }
+.duel-moves { color: var(--muted); font-size: .875rem; }
+.duel-outcome { color: var(--orange); font-size: 1.75rem; font-weight: 900; overflow-wrap: anywhere; }
+.duel[data-winner="player"] .duel-outcome { color: #326052; }
+.duel[data-game="fortune"] { background: radial-gradient(ellipse at top, #fff9ed, #e6eee0); }
+.duel[data-game="fortune"] .play-pill { background: var(--teal); }
+.duel[data-winner] :is(.duel-outcome, .duel-portrait) { animation: outcome-pop 280ms cubic-bezier(.13, .88, .33, 1.35) both; }
+.duel form { margin-top: 8px; }
+.duel .play-pill { min-height: 44px; padding-inline: 20px; }
+.duel .play-pill:disabled { opacity: .55; }
+@keyframes outcome-pop {
+  from { opacity: 0; transform: translateY(8px) scale(.78); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#sound { margin-left: auto; padding: 9px; color: var(--orange); }
+#sound[aria-pressed="true"] .sound-off, #sound[aria-pressed="false"] .sound-on { display: none; }
+.pantry, .meal-info, #next-pet { grid-column: 1 / -1; }
+.pantry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 7px;
+  border-bottom: 1px dashed #ddb89a;
+}
+.pantry strong { color: var(--teal); font-size: 1.05rem; }
+.pantry b { color: var(--orange); font: 800 1.15rem var(--mono); }
+.meal-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 600;
+}
+#next-meal {
+  min-height: 30px;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#xp .filled { border-color: var(--teal); background: #68a892; }
+#xp-count, #fullness-count { text-align: right; min-width: 2em; }
+.costume use:not(.worn), #wardrobe, [data-game="lobby"] .nameplate { display: none; }
+/* Leave room for the speech bubble above hats, even on narrow screens. */
+.stage:not([data-game="lobby"]):has(.costume .worn) .stage-art {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  padding-block: 12px 36px;
+}
+.stage:not([data-game="lobby"]):has(.costume .worn) .bubble {
+  position: static;
+  justify-self: end;
+  margin: 0 3% 8px 0;
+  max-width: 90%;
+}
+[data-game="lobby"] .stage-art {
+  padding: 56px 10px 22px;
+  grid-template-rows: 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-game="lobby"] .cat-art { width: min(100%, 424px); }
+[data-game="lobby"] #wardrobe {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  width: min(100%, 350px);
+}
+#wardrobe-hint {
+  grid-column: 1 / -1;
+  color: #79422e;
+  text-align: center;
+  font-size: .8rem;
+  font-weight: 700;
+}
+#wardrobe button {
+  display: grid;
+  justify-items: center;
+  background: var(--surface);
+  border: 1px solid #c98868;
+  border-radius: 15px;
+  box-shadow: 0 3px #cb8b6244;
+  padding: 4px 0 6px;
+  font-size: .78rem;
+  font-weight: 700;
+}
+#wardrobe svg { width: 42px; height: 32px; }
+#wardrobe button:disabled { background: #ffefdf; border-style: dashed; color: var(--muted); }
+#wardrobe button:disabled::after { content: attr(data-level) " 级解锁"; font-size: .7rem; }
+#wardrobe button:disabled svg { opacity: .65; filter: saturate(.55); }
+#wardrobe button:enabled:hover { transform: translateY(-2px); }
+#wardrobe button[aria-pressed="true"] { background: #fff4bc; box-shadow: inset 0 0 0 2px var(--orange); }
+
+.records { margin-bottom: 12px; font-size: .92rem; color: var(--muted); }
+.records b { color: var(--orange); }
+.awards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.awards > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 2px 12px;
+  padding: 16px;
+  border: 1px dashed #d3bba3;
+  border-radius: 20px;
+  background: #fff9ef;
+  color: var(--muted);
+}
+.awards svg { grid-row: 1 / 4; width: 52px; height: 52px; filter: grayscale(1); opacity: .48; }
+.awards > div::after { content: attr(data-status); font-size: .75rem; font-weight: 800; }
+.awards .lit { border: 1px solid #dfa953; background: #fff0c9; color: #773b20; }
+.awards .lit svg { filter: none; opacity: 1; animation: outcome-pop .35s ease-out; }
+.game-card.memory-game {
+  grid-column: 1 / -1;
+  background: #fff1ee;
+  border-color: #d8968f;
+  box-shadow: 0 4px 0 #f4d2c9;
+}
+.memory-game .menu-icon { background: #ffddd7; }
+.memory-game .play-pill { background: #973f47; }
+#rules p + p { margin-top: 6px; }
+#memory { width: min(510px, calc(100% - 24px)); padding: clamp(14px, 4vw, 24px); }
+#memory h2 { margin: 0; }
+#memory p { margin-block: 12px; font-size: .94rem; }
+#memory-status { color: var(--teal); font-weight: 750; }
+#cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+#cards button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 1px solid #b75d48;
+  border-radius: 16px;
+  background: radial-gradient(circle, #e48b72, #ca664e);
+  color: #ffe8c9;
+  box-shadow: 0 3px #ac543a;
+  padding: 0;
+}
+#cards button:enabled:hover { transform: translateY(-2px); }
+#cards button:disabled { background: var(--surface); box-shadow: none; }
+#cards .paired:disabled { background: #e7f3df; border-color: #85ab86; }
+#cards svg { position: absolute; width: 44%; height: 44%; }
+#cards button:disabled svg { width: 75%; height: 75%; animation: outcome-pop .18s ease-out; }
+
+@media (min-width: 960px) {
+  .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .game-card { gap: 11px; padding-inline: 12px; }
+}
+
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 32px); }
+  .masthead { min-height: 76px; }
+  .stage { grid-template-columns: 1fr; border-radius: 26px; }
+  .stage-copy { padding: 22px 22px 12px; }
+  [data-game="lobby"] .stage-copy { padding-block: 20px 12px; }
+  [data-game="lobby"] .bubble { top: 4px; right: 4%; }
+  [data-game="lobby"] .stage-art { padding-block: 40px 16px; }
+  [data-game="lobby"] .cat-art { width: min(92%, 310px); }
+  [data-game="lobby"] h1 { font-size: clamp(1.5rem, 6vw, 2.3rem); }
+  [data-game="lobby"] h1 br { display: none; }
+  [data-game="lobby"] .intro { font-size: .92rem; margin-top: 4px; }
+  .awards { grid-template-columns: 1fr; }
+  .awards > div { padding: 10px 16px; }
+  .care { margin-top: 12px; max-width: 350px; }
+  .tag { margin-bottom: 10px; }
+  h1 { font-size: clamp(2.45rem, 9vw, 3.75rem); }
+  .intro { margin-top: 8px; }
+  .stage-art { border-radius: 42% 42% 0 0 / 28% 28% 0 0; padding-block: 6px 17px; }
+  .cat-art { width: min(86%, 340px); }
+  .bubble { top: 8px; right: 14px; font-size: .8125rem; padding: 5px 9px; }
+  .nameplate { bottom: 10px; }
+  .menu-grid { grid-template-columns: 1fr; }
+  [data-game="go"] .cat-art { width: min(75%, 205px); }
+  [data-game="ttt"] .stage-copy { padding-block: 18px 8px; }
+  [data-game="ttt"] .cat-art { width: min(75%, 205px); }
+  .ttt-table { grid-template-columns: 1fr; }
+  .ttt-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ttt-picker p { grid-column: 1 / -1; }
+  .ttt-pick { gap: 7px; padding-inline: 8px; }
+  .lower { margin-top: 26px; }
+  .scoreboard { margin-top: 10px; }
+}
+
+@media (max-width: 640px) {
+  .go-table { grid-template-columns: 1fr; }
+  .go-board { width: 100%; }
+  .go-scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .go-score { align-items: start; }
+}
+
+@media (max-width: 390px) {
+  .masthead { gap: 6px; }
+  #rules-button span { display: none; }
+  .brand small { letter-spacing: .06em; }
+  .care { font-size: .85rem; gap: 8px; }
+  .care button { gap: 4px; }
+  .care svg { width: 18px; }
+  .brand { font-size: 1rem; gap: 7px; }
+  .brand-mark { width: 36px; height: 36px; border-radius: 12px; }
+  .brand-mark svg { width: 22px; height: 22px; }
+  .brand small { font-size: .55rem; }
+  .rules-button { padding-inline: 9px; }
+  .choices { gap: 8px; }
+  .choice { flex-direction: column; gap: 0; padding: 4px; }
+  .choice svg { width: 42px; height: 42px; }
+}
+
+@media (max-width: 340px) {
+  .brand small, .brand .brand-mark { display: none; }
+  [data-game="lobby"] .stage-copy { padding-inline: 14px; }
+  #wardrobe button { font-size: .7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+</style>
+  <style>
+/* All portraits share these coat colors, silhouettes and facial markings. */
+:where([data-breed]:not([data-breed="orange"])) {
+  --left-ear: var(--fur);
+  --right-ear: var(--left-ear);
+  --body-fur: var(--fur);
+  --tail: var(--left-ear);
+  --paws: #fffbf1;
+  --bib: #fffbf1;
+  --rings: transparent;
+  --stripe: transparent;
+  --eye: #372a29;
+  --right-eye: var(--eye);
+  --outline: #674438;
+}
+.plush, .large-eyes, .round, .fluffy, .markings > * { display: none; }
+[data-breed]:not([data-breed="orange"]) .plush { display: inline; }
+[data-breed]:not([data-breed="orange"]) .original { display: none; }
+[data-breed="ragdoll"] .large-eyes { display: inline; }
+[data-breed="ragdoll"] .face-happy > :is(ellipse, circle) { display: none; }
+.cat-head, .cat-body { stroke: var(--outline, #573725); }
+[data-breed]:not([data-breed="orange"]) .ears-up > path[stroke="none"] { fill: #ffafa6; }
+:is([data-breed="blue"], [data-breed="silver"]) .round,
+[data-breed="ragdoll"] .fluffy { display: inline; }
+:is([data-breed="blue"], [data-breed="silver"], [data-breed="ragdoll"]) .classic { display: none; }
+[data-breed="ragdoll"] .blaze, [data-breed="tuxedo"] .tux,
+[data-breed="calico"] .patches, [data-breed="siamese"] .mask,
+[data-breed="bengal"] .spots, [data-breed="golden"] .shading,
+[data-breed="silver"] .silver-bars, [data-breed="tortie"] .marble,
+[data-breed="pinto"] .pinto { display: inline; }
+
+[data-breed="ragdoll"] {
+  --fur: #d2b5a6; --left-ear: #97766e; --body-fur: #fff4e9; --iris: #68caff;
+  --eye: #382930; --second-iris: var(--iris);
+}
+[data-breed="blue"] {
+  --fur: #a1b4d0; --left-ear: #8298b6; --paws: #b7cae0; --bib: #dce8f6;
+  --outline: #454057; --eye: #513323;
+}
+[data-breed="calico"] {
+  --fur: #fffbf1; --left-ear: #f3ac63; --right-ear: #62525a;
+  --body-fur: #f2a661; --tail: #62525a; --rings: #efad68;
+}
+[data-breed="siamese"] {
+  --fur: #ffe6c4; --left-ear: #886158; --bib: #ffdfbf; --paws: #ab796a; --eye: #94e1ff;
+}
+[data-breed="silver"] {
+  --fur: #d6dbe4; --left-ear: #adb2c4; --rings: #757587; --outline: #514758; --eye: #294d42;
+}
+[data-breed="tuxedo"] {
+  --fur: #504b60; --body-fur: #494457; --outline: #332c3c; --eye: #ffcf63;
+}
+[data-breed="white"] {
+  --fur: #fffdf7; --bib: #fff5ed; --eye: #3988b9; --right-eye: #b67120; --outline: #80574f;
+}
+[data-breed="bengal"] {
+  --fur: #ffc979; --left-ear: #d5874c; --rings: #96522e; --bib: #ffe9bd; --paws: #ffda92;
+}
+[data-breed="golden"] {
+  --fur: #f7bb67; --left-ear: #df9150; --stripe: #dc9149; --rings: #b87440; --eye: #216257;
+}
+[data-breed="tortie"] {
+  --fur: #705151; --left-ear: #e99756; --right-ear: #705151; --bib: #ffc48e;
+  --paws: #ea995a; --tail: #705151; --rings: #efaa65; --eye: #ffdd86; --outline: #432d34;
+}
+[data-breed="pinto"] { --fur: #fffbf1; --left-ear: #544d58; --right-ear: #fffefa; --outline: #4a3943; }
+:is([data-breed="tuxedo"], [data-breed="tortie"]) .face-smug path:first-child,
+:is([data-breed="tuxedo"], [data-breed="tortie"]) .face-sad path:first-child { stroke: #ffdfa1; }
+:is([data-breed="siamese"], [data-breed="tuxedo"], [data-breed="tortie"]) :is(.face-happy, .face-sad) > ellipse {
+  stroke: #392832;
+  stroke-width: 3;
+}
+:is([data-breed="tuxedo"], [data-breed="tortie"]) .face-draw circle { fill: #ffe0a3; }
+
+.pet-toolbar { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+#edit-pet {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  margin-bottom: 10px;
+  border-radius: 18px;
+  border: 1px solid #d69a76;
+  background: var(--surface);
+  color: var(--orange);
+  font-size: .81rem;
+  font-weight: 750;
+  box-shadow: 0 2px #edc7ac;
+}
+#edit-pet svg { width: 15px; height: 15px; }
+[data-game="lobby"] #edit-pet { display: inline-flex; }
+#edit-pet:enabled:hover, #profile-close:hover { background: #ffe2cd; }
+#edit-pet:disabled {
+  background: #f9eadc;
+  color: var(--muted);
+  border-style: dashed;
+  box-shadow: none;
+}
+#edit-pet:enabled .pet-lock, #edit-pet:disabled svg:not(.pet-lock),
+.stage:not([data-game="lobby"]) #unlock-hint { display: none; }
+#unlock-hint, #adopt-note, #restore-note { color: var(--muted); font-size: .83rem; font-weight: 650; }
+#unlock-hint { margin-bottom: 12px; }
+#adopt-note, #restore-note { margin-top: 10px; }
+#restore-pet { display: block; font-size: .8rem; color: var(--teal); }
+
+.cat-family {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+  padding: 14px 20px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: linear-gradient(110deg, #fff0dc, var(--surface) 50%);
+  box-shadow: 0 4px #f4dfcb;
+}
+.family-info { flex: none; }
+#family-title { font-size: 1.14rem; margin: 0 0 3px; }
+.family-info p, #cat-list span { font-size: .84rem; color: var(--muted); }
+#cat-count, #grown-count { font: 800 1.05rem var(--mono); color: var(--orange); }
+#adopt-pet { margin-top: 6px; font-size: .8rem; padding: 6px 12px; }
+#adopt-pet:hover { background: #85351f; }
+#cat-list {
+  flex: 1;
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 3px 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+#cat-list li {
+  display: grid;
+  grid-template-columns: 60px auto;
+  gap: 1px 10px;
+  flex: none;
+  align-items: center;
+  padding: 7px 16px 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  scroll-snap-align: start;
+}
+#cat-list [aria-current] { border-color: #df9868; background: #ffe8ce; }
+#cat-list svg { width: 60px; height: 52px; grid-row: 1 / 4; }
+#cat-list small { font-size: .72rem; font-weight: 750; color: var(--teal); }
+#cat-list [aria-current] small { color: var(--orange); }
+@media (max-width: 600px) {
+  .cat-family { display: block; padding: 12px; }
+  .family-info { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; margin-bottom: 6px; }
+  #family-title { margin: 0; font-size: 1rem; }
+  #adopt-pet { margin: 0 0 0 auto; }
+  #cat-list li { grid-template-columns: 46px auto; padding: 6px 10px; gap: 0 6px; }
+  #cat-list svg { width: 46px; }
+}
+[data-game="lobby"] .stage-copy { container-type: inline-size; }
+[data-game="lobby"] #headline { font-size: min(4.8rem, 5.9vw, calc(102cqi / var(--letters, 5))); }
+
+html:has(#profile[open]) { overflow: hidden; }
+#profile {
+  width: min(830px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: clamp(14px, 3vw, 26px);
+  background: var(--cream);
+  box-shadow: 0 6px #b87551, 0 20px 70px #50271142;
+}
+#profile::backdrop { background: #42241677; backdrop-filter: blur(4px); }
+#profile-form { margin: 0; }
+#profile header, #profile footer, .pet-field label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#profile h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.4rem; }
+#profile h2 svg { width: 26px; height: 26px; color: var(--orange); transform: rotate(-14deg); }
+#profile-close {
+  background: var(--surface);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.profile-body {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 20px;
+  margin: 20px 0;
+}
+.pet-preview {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid #edb897;
+  border-radius: 23px;
+  background: radial-gradient(#c7693626 1px, transparent 1px) 0 0 / 13px 13px,
+    linear-gradient(#ffdeb8, #ffebd7);
+}
+.pet-picture { text-align: center; padding: 8px; }
+#pet-portrait { width: 100%; }
+#pet-caption {
+  display: inline-block;
+  background: var(--surface);
+  color: #873d25;
+  border-radius: 16px;
+  padding: 4px 12px;
+  font-size: .81rem;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+  transform: rotate(-2deg);
+}
+.pet-field { padding: 12px 18px 18px; }
+.pet-field label { font-size: .9rem; font-weight: 750; margin-bottom: 6px; }
+#name-count { font-family: var(--mono); color: var(--muted); }
+#pet-name {
+  width: 100%;
+  border-radius: 13px;
+  border: 1px solid #cb8f6b;
+  padding: 9px 12px;
+  background: var(--surface);
+  font: 700 1rem var(--body);
+  color: var(--ink);
+}
+#pet-name:focus { outline: 2px solid var(--orange); outline-offset: 2px; }
+#name-error { font-size: .8rem; color: #9e3525; }
+#breeds {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+#breeds button {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 10px 2px 8px;
+  font-size: .81rem;
+  font-weight: 700;
+  gap: 5px;
+  box-shadow: 0 3px #eed9c6;
+}
+#breeds svg { width: min(92%, 80px); aspect-ratio: 286 / 240; }
+#breeds button:hover { border-color: #d38253; background: #fff1dc; }
+#breeds [aria-pressed="true"] {
+  color: var(--orange);
+  background: #ffe5cc;
+  border-color: var(--orange);
+  box-shadow: inset 0 0 0 1px var(--orange), 0 3px #e6ab88;
+}
+#breeds [aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--orange) center / 14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3 3 7-7' stroke='white' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+}
+#pet-save { padding: 10px 40px; font-size: 1rem; box-shadow: 0 3px #753421; }
+#pet-save:hover { background: #88321f; }
+#pet-save:disabled { opacity: .45; }
+#pet-reset { background: none; border: none; color: var(--muted); font-size: .86rem; padding: 8px 0; }
+#pet-reset:hover { text-decoration: underline; }
+
+@media (max-width: 700px) {
+  [data-game="lobby"] #headline { font-size: min(2.3rem, 6vw, calc(102cqi / (var(--letters, 5) + 4))); }
+  .profile-body { grid-template-columns: 1fr; gap: 14px; margin: 12px 0 16px; }
+  .pet-preview { display: grid; grid-template-columns: 40% minmax(0, 1fr); align-items: center; }
+  #pet-portrait { max-width: 126px; margin-inline: auto; }
+  .pet-field { padding: 8px 12px 8px 4px; }
+  #pet-caption { font-size: .7rem; padding: 3px 6px; }
+  #breeds { gap: 8px; }
+  #breeds button { font-size: clamp(.65rem, 3vw, .81rem); padding: 6px 0; border-radius: 13px; }
+  #breeds svg { width: min(82%, 66px); }
+}
+@media (max-width: 355px) {
+  #breeds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pet-field label { font-size: .78rem; }
+}
+
+</style>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="paw" viewBox="0 0 36 36">
+      <path fill="currentColor" d="M18 16c-4 0-5 4-8 6-6 6-1 11 4 9l4-1 4 1c6 2 10-4 4-9-3-2-4-6-8-6Z"/>
+      <g fill="currentColor">
+        <ellipse cx="6" cy="15" rx="3.4" ry="4.6" transform="rotate(-30 6 15)"/>
+        <ellipse cx="13" cy="8" rx="3.5" ry="4.7" transform="rotate(-13 13 8)"/>
+        <ellipse cx="23" cy="8" rx="3.5" ry="4.7" transform="rotate(13 23 8)"/>
+        <ellipse cx="30" cy="15" rx="3.4" ry="4.6" transform="rotate(30 30 15)"/>
+      </g>
+    </symbol>
+    <symbol id="bow" viewBox="0 0 80 60">
+      <g stroke="#772e31" stroke-width="3" stroke-linejoin="round">
+        <path d="M40 28Q4 -6 6 28T40 34Q74 62 74 30T40 28Z" fill="#ec7272"/>
+        <path d="M19 25L36 31L20 37M61 25L44 31L60 37" fill="#bc454a"/>
+        <rect x="31" y="21" width="18" height="20" rx="7" fill="#ffaf90"/>
+      </g>
+    </symbol>
+    <symbol id="crown" viewBox="0 0 80 60">
+      <g stroke="#804024" stroke-width="3" stroke-linejoin="round" fill="#ffcf50">
+        <path d="M13 49L7 16L26 29L40 7L54 29L73 16L67 49Z"/>
+        <path d="M13 43H67V53H13Z" fill="#ffa243"/>
+        <circle cx="7" cy="15" r="4"/><circle cx="73" cy="15" r="4"/><circle cx="40" cy="7" r="4"/>
+        <path d="M40 21L46 30L40 38L34 30Z" fill="#ff8e7c" stroke-width="2"/>
+      </g>
+    </symbol>
+    <symbol id="magic" viewBox="0 0 80 60">
+      <g stroke="#392d4e" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M17 43Q19 6 57 4L48 16L63 43Z" fill="#7665ad"/>
+        <path d="M20 30Q39 36 57 30L62 42H16Z" fill="#ffad58"/>
+        <ellipse cx="40" cy="46" rx="37" ry="8" fill="#9282c5"/>
+      </g>
+      <path d="M37 11L40 18L47 19L41 24L42 30L36 26L29 29L31 22L26 17L34 17Z" fill="#ffe58b"/>
+    </symbol>
+    <symbol id="shades" viewBox="0 0 80 60">
+      <g stroke="#3b2823" stroke-width="3" fill="#354257" stroke-linecap="round">
+        <path d="M3 25L12 28M30 28Q40 24 50 28M68 28L77 25" fill="none"/>
+        <circle cx="21" cy="30" r="13"/><circle cx="59" cy="30" r="13"/>
+        <path d="M14 30L21 23M21 32L26 27M52 30L59 23M59 32L64 27" stroke="#aacbd9" stroke-width="2"/>
+      </g>
+    </symbol>
+    <symbol id="rock" viewBox="0 0 64 64">
+      <path d="M15 43 8 32l8-12 15-8 16 5 10 15-4 13-11 8-17-2Z" fill="#b9b6d6" stroke="#4d4359" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="m8 32 18 2 8-10 13-7M26 34l4 10 12 9M34 24l-3-12m-1 32 13-4 14-8" fill="none" stroke="#4d4359" stroke-width="2" stroke-linejoin="round"/>
+      <path d="m17 23 13-7 2 7-8 9-12-2Z" fill="#e4e0f0"/>
+    </symbol>
+    <symbol id="scissors" viewBox="0 0 64 64">
+      <path d="m24 42 22-29q5-5 9-4l-8 17-18 21m9-5L17 13q-4-5-8-4l8 17 17 21" fill="#e2e9e5" stroke="#423f42" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="34" r="2.5" fill="#423f42"/>
+      <path d="M13 44c4-7 12-8 15-3s-1 14-7 16c-7 2-12-6-8-13Zm38 0c-4-7-12-8-15-3s1 14 7 16c7 2 12-6 8-13Z" fill="#f48c78" stroke="#423f42" stroke-width="2.8"/>
+      <path d="M18 46c2-3 5-4 6-2s-1 6-4 7c-2 1-4-2-2-5Zm28 0c-2-3-5-4-6-2s1 6 4 7c2 1 4-2 2-5Z" fill="#fff4e6"/>
+    </symbol>
+    <symbol id="paper" viewBox="0 0 64 64">
+      <path d="M14 17 38 9l14 11 1 30-35 6-6-18Z" fill="#fffaf0" stroke="#465956" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="m38 9 2 15 12-4M21 31l22-4m-21 11 21-4m-18 11 12-2" fill="none" stroke="#465956" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="crystal" viewBox="0 0 64 64">
+      <circle cx="32" cy="26" r="19" fill="#cfe7de" stroke="#315b51" stroke-width="2.6"/>
+      <path d="M17 29c-1-6 1-11 5-14" fill="none" stroke="#fffaf0" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32 15q1 8 8 11-7 2-8 10-2-8-9-10 7-3 9-11Z" fill="#fff0c2" stroke="#315b51" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M21 44h22l6 11H15Z" fill="#e8b883" stroke="#315b51" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="m49 7 3 4 4 2-4 2-2 4-2-4-4-2 4-2Z" fill="#d58a46"/>
+    </symbol>
+    <symbol id="tic-tac-toe-icon" viewBox="0 0 64 64">
+      <path d="M24 7v50M40 7v50M7 24h50M7 40h50" fill="none" stroke="#5e6d86" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="15" cy="15" r="5" fill="none" stroke="#2565ae" stroke-width="3"/>
+      <path d="m28 28 8 8m0-8-8 8" fill="none" stroke="#b93545" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="49" cy="49" r="5" fill="none" stroke="#2565ae" stroke-width="3"/>
+    </symbol>
+    <symbol id="go-icon" viewBox="0 0 64 64">
+      <rect x="7" y="7" width="50" height="50" rx="9" fill="#ebc18a" stroke="#725037" stroke-width="2.5"/>
+      <path d="M17 17h30v30H17Zm15 0v30M17 32h30" fill="none" stroke="#725037" stroke-width="2"/>
+      <circle cx="17" cy="17" r="7" fill="#fffdf7" stroke="#725037" stroke-width="2"/>
+      <circle cx="32" cy="17" r="7" fill="#443530"/>
+      <circle cx="17" cy="32" r="7" fill="#443530"/>
+      <circle cx="47" cy="47" r="7" fill="#fffdf7" stroke="#725037" stroke-width="2"/>
+    </symbol>
+  </svg>
+
+  <header class="masthead wrap">
+    <button class="brand" type="button" id="home-button" aria-label="团子的游戏屋，返回大厅">
+      <span class="brand-mark"><svg><use href="#paw"/></svg></span>
+      <span>团子的游戏屋<small>TUANZI'S PLAYHOUSE</small></span>
+    </button>
+    <button class="rules-button" id="sound" type="button" aria-label="音效" aria-pressed="true">
+      <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9H7L12 5V19L7 15H3Z"/>
+        <path class="sound-on" d="M16 9Q19 12 16 15M19 5Q26 12 19 19"/>
+        <path class="sound-off" d="M16 10L21 15M21 10L16 15"/>
+      </svg>
+    </button>
+    <button class="rules-button" id="rules-button" type="button"><span aria-hidden="true">?</span> 游戏规则</button>
+  </header>
+
+  <main class="wrap">
+    <section class="stage" id="stage" data-game="lobby" data-mood="happy" aria-labelledby="headline">
+      <div class="stage-copy">
+        <div class="pet-toolbar">
+          <p class="tag"><svg aria-hidden="true"><use href="#paw"/></svg><span id="stage-tag">团子在线</span></p>
+          <button id="edit-pet" type="button" aria-haspopup="dialog" aria-controls="profile" disabled>
+            <svg class="pet-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v4"/>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 15L16 3Q17 2 18 3L21 6Q22 7 21 8L9 20L3 21ZM14 5L19 10M4 15L9 20"/>
+            </svg>品种与名字
+          </button>
+        </div>
+        <p id="unlock-hint">把橘猫团子养到 5 级，就能选品种、起名字啦！</p>
+        <h1 id="headline" tabindex="-1">你好呀！<br>我是<span>团子</span>。</h1>
+        <p class="intro" id="intro">挑个游戏，赢小鱼干喂我吧！</p>
+        <div class="care" id="care">
+          <div class="pantry"><strong id="level"></strong><span>小鱼干 <b id="fish"></b> 条</span></div>
+          <div class="fullness">
+            <span>经验值</span>
+            <div class="fullness-bar" id="xp" role="meter" aria-label="经验值" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <span id="xp-count" aria-hidden="true"></span>
+          </div>
+          <div class="fullness">
+            <span id="fullness-label">饱饱值</span>
+            <div class="fullness-bar" id="fullness" role="meter" aria-labelledby="fullness-label" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <span id="fullness-count" aria-hidden="true">0/5</span>
+          </div>
+          <div class="meal-info">
+            <span id="meal-hint" role="status"></span>
+            <button id="next-meal" type="button" hidden>开始下一餐</button>
+          </div>
+          <button type="button" id="pet-button">
+            <svg aria-hidden="true"><use href="#paw"/></svg>摸摸头
+          </button>
+          <button type="button" id="feed-button">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M2 16Q11 2 23 14L30 9L28 16L30 23L23 18Q11 30 2 16Z" fill="currentColor"/>
+              <circle cx="9" cy="15" r="1.7" fill="var(--orange)"/>
+            </svg>喂小鱼干
+          </button>
+          <button id="next-pet" type="button" aria-haspopup="dialog" aria-controls="profile" hidden>领养下一只</button>
+        </div>
+        <dl class="scoreboard" id="scoreboard" hidden aria-label="比分">
+          <div><dt>你</dt><dd id="score-player">0</dd></div>
+          <div><dt>平局</dt><dd id="score-draw">0</dd></div>
+          <div><dt><span data-pet-name>团子</span></dt><dd id="score-cat">0</dd></div>
+        </dl>
+        <div class="fortune-subject" id="fortune-subject-card" hidden>
+          <span>你的短语</span>
+          <q id="fortune-subject"></q>
+        </div>
+      </div>
+      <div class="stage-art">
+        <p class="bubble" id="bubble" aria-live="polite">来玩吧，喵！</p>
+        <svg class="cat-art" viewBox="0 0 470 360" aria-hidden="true">
+          <defs>
+            <clipPath id="cat-cap">
+              <path d="M118 189C118 133 161 107 228 104C299 100 350 130 358 181Q359 207 350 227H126Q118 210 118 189Z"/>
+            </clipPath>
+            <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.25" fill="#c66a4d" opacity=".25"/>
+            </pattern>
+          </defs>
+          <path d="M101 265C94 228 113 99 190 70c100-36 207 17 209 120 2 86-61 125-157 125-67 0-132-12-141-50Z" fill="#ffc79b"/>
+          <path d="M101 265C94 228 113 99 190 70c100-36 207 17 209 120 2 86-61 125-157 125-67 0-132-12-141-50Z" fill="url(#dots)"/>
+          <ellipse cx="243" cy="319" rx="147" ry="17" fill="#aa5033" opacity=".14"/>
+          <g class="decor" fill="none" stroke="#aa5033" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M93 88q1 16 14 18-13 3-15 16-2-14-14-16 13-3 15-18Z" fill="#fff5cb"/>
+            <path d="M404 225q1 16 15 18-14 3-15 17-3-15-16-17 13-3 16-18Z" fill="#fff5cb"/>
+            <path d="m67 210 10 5m-7-19 12 10m-1-22 7 12M398 120l8-9m1 20 13-4"/>
+            <circle cx="121" cy="264" r="4" fill="#fff5cb"/>
+            <circle cx="382" cy="152" r="4" fill="#fff5cb"/>
+          </g>
+          <g class="cat-body" stroke="#573725" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <g class="tail">
+              <path d="M299 290c39 16 75 2 75-27 0-10-5-17-13-17-11-1-15 7-16 16-1 11-16 14-32 4Z" fill="var(--tail, #f49d58)"/>
+              <path d="M366 249c-6 0-9 3-12 9m16 14c-6-2-12-2-17 0" fill="none" stroke="var(--rings, #c66a38)" stroke-width="4"/>
+            </g>
+            <path d="M149 306c-9-13 1-51 19-70 34-35 103-33 136-5 21 18 34 62 16 76-16 13-147 18-171-1Z" fill="var(--body-fur, #f7a65d)"/>
+            <path d="M190 270c17-18 63-23 85-1 12 12 14 33 13 45-25 4-74 5-102 0-5-15-4-34 4-44Z" fill="var(--bib, #fff0d3)" stroke="none"/>
+            <path d="M178 290c-18-2-28 7-28 16 1 13 44 16 65 9 10-3 9-17-2-21m83-4c18-2 28 7 28 16-1 13-44 16-65 9-10-3-9-17 2-21" fill="var(--paws, #ffba75)"/>
+            <path d="M170 307v7m12-6v8m118-9v7m-12-6v8" stroke-width="3"/>
+          </g>
+          <g class="cat-head" stroke="#573725" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <g class="ears-up">
+              <path d="M132 161c-11-23-18-72-7-96 5-11 14-10 28 0 21 14 36 32 48 49Z" fill="var(--left-ear, #f7a65d)"/>
+              <path d="M141 131c-6-14-9-35-7-49 18 9 31 23 40 38Z" fill="#ef887b" stroke="none"/>
+              <path d="M280 113c11-17 29-37 51-50 13-9 24-8 26 6 5 28-3 67-15 94Z" fill="var(--right-ear, #f7a65d)"/>
+              <path d="M308 120c8-15 22-28 37-36 1 15-4 35-10 50Z" fill="#ef887b" stroke="none"/>
+            </g>
+            <g class="ears-down">
+              <path d="M150 168C123 159 103 144 90 121 84 110 88 104 99 108 120 113 142 112 165 109 181 107 195 112 207 125Z" fill="var(--left-ear, #f7a65d)"/>
+              <path d="M143 148Q121 139 103 118 125 123 157 119Z" fill="#ef887b" stroke="none"/>
+              <path d="M328 168C355 159 375 144 388 121 394 110 390 104 379 108 358 113 336 112 313 109 297 107 283 112 271 125Z" fill="var(--right-ear, #f7a65d)"/>
+              <path d="M335 148Q357 139 375 118 353 123 321 119Z" fill="#ef887b" stroke="none"/>
+            </g>
+            <g class="coat" fill="var(--fur, #ffb46b)">
+              <path class="classic" d="M116 189c0-57 44-84 112-87 71-4 124 26 132 79 10 65-49 90-120 91-70 0-124-24-124-83Z"/>
+              <path class="round" d="M110 190C110 127 168 91 238 91S366 127 366 190C366 249 305 275 238 275S110 249 110 190Z"/>
+              <path class="fluffy" d="M121 170Q124 108 215 99L209 91Q224 89 239 96Q251 87 270 91L261 99Q350 107 355 170L365 162Q368 181 359 194L373 191Q370 210 351 222L363 224Q350 245 321 249L325 256Q301 275 238 275T151 256L155 249Q126 245 113 224L125 222Q106 210 103 191L117 194Q108 181 111 162Z"/>
+            </g>
+            <g class="markings" stroke="none">
+              <path class="blaze" fill="#fffcf6" d="M132 212C209 209 210 130 238 130S267 209 344 212Q330 260 238 266Q146 260 132 212Z"/>
+              <path class="tux" fill="#fffaf0" d="M151 222C159 199 190 215 209 191Q229 164 238 172Q247 164 267 191C286 215 317 199 325 222Q312 259 238 266Q164 259 151 222Z"/>
+              <path class="mask" fill="#ab796a" d="M238 141C211 141 195 123 166 138C137 152 138 190 166 201C205 217 211 229 238 230S271 217 310 201C338 190 339 152 310 138C281 123 265 141 238 141Z"/>
+              <g class="patches" clip-path="url(#cat-cap)">
+                <path fill="#f3ac63" d="M101 100H224C228 124 214 143 188 144Q151 145 145 177Q139 193 109 187Z"/>
+                <path fill="#62525a" d="M264 91C247 127 272 145 301 145Q331 145 337 166T371 175V93Z"/>
+                <path fill="#d9884d" d="M130 125Q161 120 162 139Q149 140 127 136M166 105Q187 107 188 132Q176 132 154 112Z"/>
+              </g>
+              <g class="spots" fill="#a35f37">
+                <path d="M199 113Q204 136 213 137Q220 132 212 109M237 106Q228 108 237 131Q246 108 237 106M277 113Q272 136 263 137Q256 132 264 109"/>
+                <g stroke="#a35f37" stroke-width="6" fill="#e5a15a">
+                  <ellipse cx="155" cy="145" rx="10" ry="7" transform="rotate(-32 155 145)"/>
+                  <ellipse cx="321" cy="145" rx="10" ry="7" transform="rotate(32 321 145)"/>
+                  <circle cx="140" cy="174" r="7"/><circle cx="336" cy="174" r="7"/>
+                </g>
+                <circle cx="176" cy="129" r="4"/><circle cx="300" cy="129" r="4"/>
+              </g>
+              <g class="pinto" fill="#544d58" clip-path="url(#cat-cap)">
+                <path d="M126 90H205Q211 146 161 144Q145 144 141 158T101 164Z"/>
+                <path d="M281 100C268 125 248 138 251 170Q254 206 300 201T374 175V94Z"/>
+              </g>
+              <g class="marble" clip-path="url(#cat-cap)">
+                <path fill="#e99756" d="M96 86H206C203 109 239 119 225 145Q205 141 191 132C162 116 166 169 140 173L109 183Z"/>
+                <path fill="#ffce8c" d="M141 143Q138 105 188 105Q204 119 184 127Q163 127 141 143Z"/>
+                <path fill="#e99756" d="M332 132C311 140 326 180 348 181L368 165Z"/>
+                <path fill="#efa862" d="M262 107Q266 146 293 135L305 116Z"/>
+              </g>
+              <path class="shading" fill="#fff1cf" d="M123 197Q142 123 197 139Q225 148 238 178Q251 148 279 139Q334 123 353 197Q334 262 238 266Q142 262 123 197Z"/>
+              <path class="silver-bars" fill="#818398" d="M201 99Q214 133 221 133Q226 124 216 96M227 95Q238 170 249 95M275 99Q262 133 255 133Q250 124 260 96M116 167Q171 169 150 157L121 153M360 167Q305 169 326 157L355 153M113 179Q170 187 114 191M363 179Q306 187 362 191"/>
+            </g>
+            <path class="original" d="M140 214c2-19 32-24 57-16 12 4 25 8 42 8 17 0 30-10 51-12 25-2 54 5 52 26-4 30-62 46-104 46-49 0-102-21-98-52Z" fill="#fff0d3" stroke="none"/>
+            <g class="plush" stroke="none">
+              <path fill="var(--bib)" d="M150 222C161 200 194 207 213 198Q238 185 263 198C282 207 315 200 326 222Q327 256 238 265Q149 256 150 222Z"/>
+              <g fill="#ff9991" opacity=".8">
+                <ellipse cx="157" cy="204" rx="18" ry="9"/>
+                <ellipse cx="319" cy="204" rx="18" ry="9"/>
+              </g>
+              <path stroke="#ffe3d5" stroke-width="2.5" d="M151 205l3-5m5 6 3-5m151 4 3-5m5 6 3-5"/>
+            </g>
+            <path class="tabby" d="M205 108c1 9 4 17 8 24m22-27c1 14 1 22 3 30m23-27c0 8-1 15-4 22M124 166l17 5m-20 12 15 4m201-16 17-6m-13 22 17-5" fill="none" stroke="var(--stripe, #c66a38)" stroke-width="5"/>
+            <path d="M132 204l-23-3m27 13-23 6m232-16 24-5m-26 15 24 5" fill="none" stroke-width="3"/>
+            <ellipse class="original" cx="164" cy="207" rx="14" ry="9" fill="#ee9180" stroke="none"/>
+            <ellipse class="original" cx="312" cy="207" rx="14" ry="9" fill="#ee9180" stroke="none"/>
+            <g class="face face-happy">
+              <g class="large-eyes" stroke="none">
+                <g fill="#382930">
+                  <ellipse cx="188" cy="179" rx="15" ry="17"/>
+                  <ellipse cx="288" cy="179" rx="15" ry="17"/>
+                </g>
+                <path fill="var(--iris)" d="M176 178C178 187 197 187 200 178C201 198 175 198 176 178Z"/>
+                <path fill="var(--second-iris)" d="M276 178C278 187 297 187 300 178C301 198 275 198 276 178Z"/>
+                <g fill="white">
+                  <circle cx="183" cy="172" r="5"/><circle cx="283" cy="172" r="5"/>
+                  <circle cx="194" cy="186" r="2.4"/><circle cx="294" cy="186" r="2.4"/>
+                </g>
+              </g>
+              <ellipse cx="188" cy="180" rx="8" ry="11" fill="var(--eye, #573725)" stroke="none"/>
+              <ellipse cx="287" cy="180" rx="8" ry="11" fill="var(--right-eye, #573725)" stroke="none"/>
+              <circle cx="190" cy="176" r="2.5" fill="#fff" stroke="none"/>
+              <circle cx="289" cy="176" r="2.5" fill="#fff" stroke="none"/>
+              <path d="M222 217q7 14 16 1 8 12 17-2" fill="none" stroke-width="3.5"/>
+            </g>
+            <g class="face face-smug">
+              <path d="M176 183q12-14 24 0m74 0q12-14 24 0" fill="none"/>
+              <path d="M221 215q20 13 36-1-4 22-20 22-11-1-16-21Z" fill="#c86260" stroke-width="3.5"/>
+            </g>
+            <g class="face face-sad">
+              <path d="M177 174q10 7 20-4m81 0q9 10 20 4" fill="none" stroke-width="3"/>
+              <ellipse cx="189" cy="186" rx="6" ry="8" fill="var(--eye, #573725)" stroke="none"/>
+              <ellipse cx="287" cy="186" rx="6" ry="8" fill="var(--right-eye, #573725)" stroke="none"/>
+              <path d="M227 225q11-13 23 0" fill="none" stroke-width="3.5"/>
+              <path d="M300 189c0 7 7 9 8 3 0-3-4-8-6-10Z" fill="#9ed8e2" stroke="#573725" stroke-width="2"/>
+            </g>
+            <g class="face face-draw">
+              <circle cx="187" cy="180" r="7" fill="#573725" stroke="none"/>
+              <circle cx="287" cy="180" r="7" fill="#573725" stroke="none"/>
+              <ellipse cx="238" cy="222" rx="7" ry="8" fill="#ed9b87" stroke-width="3"/>
+            </g>
+            <path d="M231 202q7-4 14 0 3 3-7 9-10-6-7-9Z" fill="#e68770" stroke-width="2.6"/>
+            <g class="costume" stroke="none">
+              <use data-item="bow" href="#bow" x="114" y="67" width="110" height="82" transform="rotate(-18 169 108)"/>
+              <use data-item="crown" href="#crown" x="183" y="42" width="112" height="84"/>
+              <use data-item="magic" href="#magic" x="154" y="5" width="168" height="126" transform="rotate(8 238 100)"/>
+              <use data-item="shades" href="#shades" x="133" y="102" width="208" height="156"/>
+            </g>
+          </g>
+          <path id="pet-heart" d="M83 172C73 163 53 150 64 139Q74 130 83 142Q95 130 103 141C111 152 94 164 83 172Z" fill="#f88780" stroke="#923f32" stroke-width="3.5" opacity="0"/>
+        </svg>
+        <span class="nameplate"><svg aria-hidden="true"><use href="#paw"/></svg><span id="pet-label"></span></span>
+        <div id="wardrobe" aria-label="团子的衣柜" role="group">
+          <p id="wardrobe-hint"></p>
+          <button type="button" data-item="bow" data-level="2"><svg aria-hidden="true"><use href="#bow"/></svg>蝴蝶结</button>
+          <button type="button" data-item="crown" data-level="3"><svg aria-hidden="true"><use href="#crown"/></svg>小皇冠</button>
+          <button type="button" data-item="magic" data-level="4"><svg aria-hidden="true"><use href="#magic"/></svg>魔法帽</button>
+          <button type="button" data-item="shades" data-level="5"><svg aria-hidden="true"><use href="#shades"/></svg>小墨镜</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="lower" id="lobby" aria-labelledby="menu-title">
+      <section class="cat-family" aria-labelledby="family-title" data-mood="happy">
+        <div class="family-info">
+          <h2 id="family-title">我的猫咪</h2>
+          <p>共 <strong id="cat-count">1</strong> 只猫 · 已养成 <strong id="grown-count">0</strong> 只</p>
+          <button id="adopt-pet" class="play-pill" type="button" aria-haspopup="dialog" aria-controls="profile" hidden>领养下一只</button>
+          <button id="restore-pet" class="text-button" type="button" aria-haspopup="dialog" aria-controls="profile" hidden>补回旧版已养成的猫</button>
+        </div>
+        <ul id="cat-list"></ul>
+      </section>
+      <div class="section-label"><span>PLAY MENU</span><i></i></div>
+      <h2 id="menu-title">选个游戏吧</h2>
+      <div class="menu-grid">
+        <button class="game-card" type="button" id="start-button">
+          <span class="menu-icon" aria-hidden="true"><svg><use href="#scissors"/></svg></span>
+          <span class="game-info"><strong>石头剪刀布</strong><span>看看谁的出招更厉害！</span></span>
+          <span class="play-pill">开始玩</span>
+        </button>
+        <button class="game-card fortune-game" type="button" id="fortune-button">
+          <span class="menu-icon" aria-hidden="true"><svg><use href="#crystal"/></svg></span>
+          <span class="game-info"><strong>算命大师</strong><span>看看你们会停在哪一句！</span></span>
+          <span class="play-pill">开始玩</span>
+        </button>
+        <button class="game-card ttt-game" type="button" id="ttt-button">
+          <span class="menu-icon" aria-hidden="true"><svg><use href="#tic-tac-toe-icon"/></svg></span>
+          <span class="game-info"><strong>井字棋</strong><span>和<span data-pet-name>团子</span>比比谁先连成三个！</span></span>
+          <span class="play-pill">开始玩</span>
+        </button>
+        <button class="game-card go-game" type="button" id="go-button">
+          <span class="menu-icon" aria-hidden="true"><svg><use href="#go-icon"/></svg></span>
+          <span class="game-info"><strong>围棋</strong><span>赢一局最多得 <b id="go-max-reward"></b> 条小鱼干！</span></span>
+          <span class="play-pill">开始玩</span>
+        </button>
+        <button class="game-card memory-game" type="button" id="memory-button">
+          <span class="menu-icon" aria-hidden="true"><svg><use href="#bow"/></svg></span>
+          <span class="game-info"><strong>翻牌记忆</strong><span>10 次内配齐六对，赢 20 条小鱼干！</span></span>
+          <span class="play-pill">开始玩</span>
+        </button>
+      </div>
+      <section class="lower" aria-labelledby="awards-title">
+        <div class="section-label"><span>CAT CLUB</span><i></i></div>
+        <h2 id="awards-title">成就墙</h2>
+        <p class="records">当前连胜 <b id="streak"></b> · 最长连胜 <b id="best"></b> · 对战胜场 <b id="wins"></b></p>
+        <div class="awards">
+          <div id="master"><svg aria-hidden="true"><use href="#go-icon"/></svg><strong>棋圣猫</strong><small>赢一局高级围棋</small></div>
+          <div id="twenty"><svg aria-hidden="true"><use href="#crystal"/></svg><strong>算命到 20 岁</strong><small>算命时听到「二十岁」</small></div>
+          <div id="allround"><svg aria-hidden="true"><use href="#crown"/></svg><strong>全能玩家</strong><small id="allround-hint"></small></div>
+        </div>
+      </section>
+    </nav>
+
+    <section class="lower" id="fortune-setup" aria-labelledby="fortune-title" hidden>
+      <div class="match-top">
+        <div>
+          <div class="section-label"><span>FORTUNE GAME</span><i></i></div>
+          <h2 id="fortune-title">先写一个短语</h2>
+        </div>
+        <button class="text-button" id="fortune-back" type="button">返回游戏菜单</button>
+      </div>
+      <form class="fortune-form" id="fortune-form">
+        <label for="fortune-input">你想算什么？</label>
+        <div class="fortune-fields">
+          <input id="fortune-input" name="phrase" type="text" required maxlength="30" placeholder="比如：我的猫咪" aria-describedby="fortune-hint">
+          <button class="play-pill" type="submit">开始算命</button>
+        </div>
+        <p id="fortune-hint"><span data-pet-name>团子</span>每回合说一句。你们出得一样，就停在那一句。只是小游戏哦！</p>
+      </form>
+    </section>
+
+    <section class="lower" id="match" aria-labelledby="move-title" hidden>
+      <div class="match-top">
+        <div>
+          <div class="section-label"><span>MAKE YOUR MOVE</span><i></i></div>
+          <h2 id="move-title" tabindex="-1">轮到你出招啦</h2>
+        </div>
+        <button class="text-button" id="back-button" type="button">返回游戏菜单</button>
+      </div>
+      <div class="fortune-prompt" id="fortune-prompt" aria-live="polite" aria-atomic="true" hidden>
+        <svg aria-hidden="true"><use href="#crystal"/></svg>
+        <div><span id="fortune-round"></span><strong id="fortune-line"></strong></div>
+      </div>
+      <div class="choices" id="choices">
+        <button class="choice rock" type="button" data-move="rock"><svg aria-hidden="true"><use href="#rock"/></svg>石头</button>
+        <button class="choice scissors" type="button" data-move="scissors"><svg aria-hidden="true"><use href="#scissors"/></svg>剪刀</button>
+        <button class="choice paper" type="button" data-move="paper"><svg aria-hidden="true"><use href="#paper"/></svg>布</button>
+      </div>
+      <div class="match-bottom">
+        <p id="result" role="status" aria-atomic="true">点一个图标，团子也会同时出招。</p>
+        <button class="text-button" id="reset-button" type="button" disabled>比分清零</button>
+        <button class="play-pill fortune-restart" id="fortune-restart" type="button" hidden>再算一次</button>
+      </div>
+    </section>
+
+    <section class="lower" id="ttt-game" aria-labelledby="ttt-title" hidden>
+      <div class="match-top">
+        <div>
+          <div class="section-label"><span>TIC-TAC-TOE</span><i></i></div>
+          <h2 id="ttt-title" tabindex="-1">和<span data-pet-name>团子</span>下棋</h2>
+        </div>
+        <button class="text-button" id="ttt-back" type="button">返回游戏菜单</button>
+      </div>
+      <div class="ttt-table">
+        <div class="ttt-controls">
+          <div class="ttt-picker" id="ttt-picker" role="group" aria-labelledby="ttt-prompt">
+            <p id="ttt-prompt">选一种棋子吧</p>
+            <button class="ttt-pick" type="button" data-pick="o">
+              <span class="ttt-mark" data-mark="o" aria-hidden="true"></span>
+              <span>蓝色圆形<small>先下</small></span>
+            </button>
+            <button class="ttt-pick" type="button" data-pick="x">
+              <span class="ttt-mark" data-mark="x" aria-hidden="true"></span>
+              <span>红色叉叉<small>后下</small></span>
+            </button>
+          </div>
+          <div class="ttt-match-info" id="ttt-match-info" hidden>
+            <p class="ttt-sides" id="ttt-sides"></p>
+            <p class="ttt-status" id="ttt-status" role="status" aria-atomic="true"></p>
+            <div class="ttt-actions">
+              <button class="play-pill" id="ttt-again" type="button">再来一局</button>
+              <button class="text-button" id="ttt-change" type="button">重新选棋子</button>
+            </div>
+          </div>
+        </div>
+        <div class="ttt-board" role="group" aria-label="井字棋棋盘" id="ttt-board">
+          <button type="button" class="ttt-cell"><span class="ttt-mark" aria-hidden="true"></span></button>
+          <button type="button" class="ttt-cell"><span class="ttt-mark" aria-hidden="true"></span></button>
+          <button type="button" class="ttt-cell"><span class="ttt-mark" aria-hidden="true"></span></button>
+          <button type="button" class="ttt-cell"><span class="ttt-mark" aria-hidden="true"></span></button>
+          <button type="button" class="ttt-cell"><span class="ttt-mark" aria-hidden="true"></span></button>
+          <button type="button" class="ttt-cell"><span class="ttt-mark" aria-hidden="true"></span></button>
+          <button type="button" class="ttt-cell"><span class="ttt-mark" aria-hidden="true"></span></button>
+          <button type="button" class="ttt-cell"><span class="ttt-mark" aria-hidden="true"></span></button>
+          <button type="button" class="ttt-cell"><span class="ttt-mark" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </section>
+    <section class="lower" id="go-setup" aria-labelledby="go-setup-title" hidden>
+      <div class="match-top">
+        <div>
+          <div class="section-label"><span>GO</span><i></i></div>
+          <h2 id="go-setup-title" tabindex="-1">你想用哪种棋子？</h2>
+        </div>
+        <button class="text-button" id="go-back" type="button">返回游戏菜单</button>
+      </div>
+      <div class="go-picks">
+        <button class="go-pick" type="button" data-go-color="black">
+          <span class="go-stone" data-color="black" aria-hidden="true"></span>
+          <span>黑子<small>先下</small></span>
+        </button>
+        <button class="go-pick" type="button" data-go-color="white">
+          <span class="go-stone" data-color="white" aria-hidden="true"></span>
+          <span>白子<small>后下</small></span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer"><svg aria-hidden="true"><use href="#paw"/></svg> 有<span data-pet-name>团子</span>陪你，今天也好玩。</footer>
+
+  <dialog id="profile" aria-labelledby="profile-title" data-mood="happy">
+    <form id="profile-form">
+      <header>
+        <h2 id="profile-title"><svg aria-hidden="true"><use href="#paw"/></svg>品种与名字</h2>
+        <button type="button" id="profile-close" aria-label="关闭，不保存">
+          <svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5L15 15M15 5L5 15"/></svg>
+        </button>
+      </header>
+      <p id="adopt-note" hidden>新猫从 1 级开始，原来的猫咪会留在「我的猫咪」里。</p>
+      <p id="restore-note" hidden>如果旧版把已经养成的猫重置了，请核对它的名字和品种。确认后会补回 5 级，保留原来的已养成记录。只能补回一次。</p>
+      <div class="profile-body">
+        <section class="pet-preview" aria-label="猫咪预览">
+          <div class="pet-picture">
+            <svg id="pet-portrait" viewBox="42 0 395 347" aria-hidden="true"></svg>
+            <p id="pet-caption" aria-live="polite"></p>
+          </div>
+          <div class="pet-field">
+            <label for="pet-name">猫咪的名字 <small id="name-count"></small></label>
+            <input id="pet-name" type="text" placeholder="起个名字吧" autocomplete="off" required aria-describedby="name-error">
+            <p id="name-error" role="alert"></p>
+          </div>
+        </section>
+        <div id="breeds" role="group" aria-label="选择猫咪品种"></div>
+      </div>
+      <footer>
+        <button type="button" id="pet-reset">恢复橘猫团子</button>
+        <button type="submit" class="play-pill" id="pet-save">保存</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="duel" id="duel" data-mood="happy" aria-labelledby="duel-title">
+    <div class="duel-header">
+      <div class="duel-caption">
+        <h2 id="duel-title">同时出招！</h2>
+        <p id="duel-reaction">来和<span data-pet-name>团子</span>比一比！</p>
+      </div>
+      <div class="duel-portrait" aria-hidden="true">
+        <svg class="game-portrait" id="duel-portrait" viewBox="78 -14 322 322"></svg>
+      </div>
+    </div>
+    <canvas id="duel-canvas" width="1080" height="480" aria-hidden="true"></canvas>
+    <div class="duel-summary">
+      <p class="duel-moves" id="duel-moves"></p>
+      <p class="duel-outcome" id="duel-outcome" role="status" aria-atomic="true"></p>
+    </div>
+    <form method="dialog">
+      <button class="play-pill" id="again-button" type="submit" disabled>再玩一局</button>
+    </form>
+  </dialog>
+
+  <dialog class="go-dialog" id="go-dialog" aria-labelledby="go-dialog-title">
+    <div class="go-dialog-head">
+      <div>
+        <div class="section-label"><span>TUANZI'S GO BOARD</span><i></i></div>
+        <h2 id="go-dialog-title" class="game-title">
+          <svg class="game-portrait" viewBox="78 -14 322 322" data-mood="happy" aria-hidden="true"></svg>
+          <span><span data-pet-name>团子</span>的围棋棋盘</span>
+        </h2>
+      </div>
+      <button class="text-button" id="go-close" type="button">关闭棋盘</button>
+    </div>
+    <div class="go-table">
+      <div class="go-controls">
+        <div class="go-options">
+          <label for="go-size">棋盘大小</label>
+          <select id="go-size" autofocus>
+            <option value="5">5 × 5</option>
+            <option value="7">7 × 7</option>
+            <option value="9">9 × 9</option>
+            <option value="11">11 × 11</option>
+            <option value="13">13 × 13</option>
+            <option value="15" selected>15 × 15</option>
+            <option value="19">19 × 19</option>
+          </select>
+        </div>
+        <div class="go-options">
+          <label for="go-difficulty"><span data-pet-name>团子</span>的难度</label>
+          <select id="go-difficulty" aria-describedby="go-difficulty-hint">
+            <option value="beginner">初级</option>
+            <option value="intermediate" selected>中级</option>
+            <option value="advanced">高级</option>
+          </select>
+        </div>
+        <p class="go-difficulty-hint" id="go-difficulty-hint"></p>
+        <div class="go-scores" aria-label="剩余棋子和吃子数">
+          <div class="go-score">
+            <span class="go-stone" data-color="black" aria-hidden="true"></span>
+            <div><strong id="go-black-name"></strong><p>剩下 <b id="go-black-left"></b> 颗 · 吃了 <b id="go-black-captures"></b> 颗</p></div>
+          </div>
+          <div class="go-score">
+            <span class="go-stone" data-color="white" aria-hidden="true"></span>
+            <div><strong id="go-white-name"></strong><p>剩下 <b id="go-white-left"></b> 颗 · 吃了 <b id="go-white-captures"></b> 颗</p></div>
+          </div>
+        </div>
+        <p class="go-status" id="go-status" role="status" aria-atomic="true"></p>
+        <div class="go-actions">
+          <button class="play-pill" id="go-start" type="button">开始对局</button>
+          <button class="play-pill" id="go-end" type="button" hidden>结束并数棋子</button>
+          <button class="play-pill" id="go-again" type="button" hidden>再来一局</button>
+        </div>
+      </div>
+      <div class="go-board" id="go-board" role="group" aria-label="围棋棋盘"></div>
+    </div>
+  </dialog>
+
+  <dialog id="memory" aria-labelledby="memory-title">
+    <div class="match-top">
+      <h2 id="memory-title" class="game-title">
+        <svg class="game-portrait" viewBox="78 -14 322 322" data-mood="happy" aria-hidden="true"></svg>
+        翻牌记忆
+      </h2>
+      <button class="text-button" type="button" id="memory-close">返回大厅</button>
+    </div>
+    <p>每翻两张算一次。配齐六对，10 次以内奖 20 条小鱼干，11 到 20 次奖 1 条，超过 20 次没有奖励。</p>
+    <div id="cards"></div>
+    <p id="memory-status" role="status"></p>
+    <button class="play-pill" id="memory-again" type="button">重新洗牌</button>
+  </dialog>
+  <dialog id="rules" aria-labelledby="rules-title">
+    <h2 id="rules-title">游戏规则</h2>
+    <div id="rules-home">
+      <h3><span data-pet-name>团子</span>的小家</h3>
+      <p>初次来送 5 条小鱼干，每条加一格饱饱值。喂满五格立刻得一格经验，点「开始下一餐」就能继续喂。</p>
+      <p>每五格经验升一级。2 级解锁蝴蝶结，3 级解锁小皇冠，4 级解锁魔法帽，5 级解锁小墨镜。到 5 级就记入「已养成」，只有新领养的猫从 1 级开始。衣柜、库存、战绩和成就都保留。</p>
+      <p>先把橘猫团子养到 5 级，解锁「品种与名字」。在「我的猫咪」里点「领养下一只」，从 12 款猫咪中挑一只，给它起名字。每养满一只，就能再领养一只。给新猫改名或换品种不会增加数量。</p>
+      <p>石头剪刀布和井字棋每赢一局赚 5 条小鱼干，围棋按难度发奖励。三种游戏的连胜一起算，输或平局就中断。三种各赢一次点亮「全能玩家」。</p>
+      <h3>翻牌记忆</h3>
+      <p>每翻两张算一次。配齐六对，10 次以内奖 20 条小鱼干，11 到 20 次奖 1 条，超过 20 次没有奖励。翻牌和算命不影响对战连胜。</p>
+    </div>
+    <div id="rules-rps">
+      <h3>石头剪刀布</h3>
+      <p>石头砸剪刀，剪刀剪布，布包石头。你和<span data-pet-name>团子</span>出得一样就是平局。</p>
+    </div>
+    <div id="rules-fortune">
+      <h3>算命大师</h3>
+      <p>先写一个短语。每回合<span data-pet-name>团子</span>会说一句，你们同时出石头、剪刀或布。出得不一样就继续；出得一样，就停在那一句。</p>
+    </div>
+    <div id="rules-ttt">
+      <h3>井字棋</h3>
+      <p>你和<span data-pet-name>团子</span>各选一种棋子。蓝色圆形先下，红色叉叉后下，每次只能下一格。横、竖或斜先连成三个的一方赢，棋盘下满还没人连成三个就是平局。</p>
+    </div>
+    <div id="rules-go">
+      <h3>围棋</h3>
+      <p>赢一局就能拿到小鱼干：<strong id="go-rewards"></strong>。</p>
+      <p>黑白各有 100 颗棋子，黑子先下。棋子落在交叉点上，上下左右没有空位的单颗棋子或一串同色棋子会被吃掉。</p>
+      <p>被围住的空位也可以下。如果这一手让双方的棋子同时被围住，双方都可以吃子。棋子被吃掉后，原来的位置恢复为空位，可以再下。</p>
+      <p>点「结束」可以提前结算，下完棋子也会自动结算。吃掉的棋子多的一方赢，一样多就是平局。</p>
+    </div>
+    <form method="dialog"><button class="play-pill" type="submit">我知道啦</button></form>
+  </dialog>
+<script>
+"use strict";
+
+function createDuelRenderer(canvas) {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return () => {};
+
+  const hands = {
+    rock: {
+      outline: "M34 96 34 81C23 76 17 67 17 55L17 39C17 28 22 22 29 22Q35 22 38 29L38 24Q39 15 48 15Q56 15 58 22L58 19Q60 12 69 13Q77 14 79 22Q84 18 90 22Q96 26 95 36L93 55C92 65 85 76 77 82L76 96Z",
+      lines: "M25 42Q33 36 41 42l8 8 12-6q10-4 14 2 3 6-4 11l-15 9M38 29l3 8m17-15 2 15m19-15-1 15",
+    },
+    scissors: {
+      outline: "M36 96 36 81C24 76 18 65 19 54 20 47 26 44 33 47L19 21C15 13 17 8 22 5 28 2 33 5 38 13L53 40 66 10C69 4 75 2 80 5 86 7 88 13 85 19L73 46C78 40 86 41 90 47L91 52C96 52 100 56 99 62 97 72 89 78 78 82L77 96Z",
+      lines: "M29 57Q38 49 51 50 62 51 62 57 61 64 48 67m25-21-4 11m22-5-9 10",
+    },
+    paper: {
+      // One continuous palm outline: thumb, index, middle, ring, little finger.
+      outline: [
+        "M37 96 36 83C29 80 24 76 20 69",
+        "L9 56C5 51 5 45 9 42 13 39 18 41 22 45L32 56",
+        "L27 22C26 17 29 13 34 12 39 11 42 14 43 19L48 43",
+        "L48 10C48 5 51 2 56 2 61 2 63 5 63 10L63 42",
+        "L70 16C71 11 75 8 79 9 84 10 86 14 85 19L80 48",
+        "L88 30C90 26 94 25 98 27 102 29 103 33 101 38L91 63",
+        "C87 74 82 81 76 84L75 96Z",
+      ].join(" "),
+      lines: "M32 56Q43 58 47 70",
+    },
+  };
+  const paws = {
+    rock: {
+      outline: "M34 96 33 80 24 76 27 70C16 63 15 47 22 37 25 32 30 29 36 29 39 21 48 17 56 22 64 16 75 20 79 28 88 28 95 36 94 46 97 58 86 71 77 76L80 81 75 84 74 96Z",
+      lines: "M36 29q-1 8 5 12m15-19q-3 8 2 16m21-10q-4 5-3 12",
+      pads: [[27, 49, 5, 7, -.25], [44, 45, 5, 7], [62, 43, 5, 7], [80, 46, 5, 7, .25]],
+    },
+    scissors: {
+      outline: "M35 96 34 83 24 78 29 73C17 69 12 57 18 47 22 40 31 39 37 46L28 24C24 12 28 4 36 3 45 0 51 7 54 17L60 35 68 16C72 5 79 2 87 7 95 12 94 22 90 31L84 46C90 41 99 46 100 55 102 65 94 73 85 76L88 79 79 83 77 96Z",
+      pads: [[27, 54, 6, 8, -.38], [40, 19, 7, 11, -.36], [80, 23, 7, 11, .33], [91, 57, 6, 8, .35]],
+    },
+    paper: {
+      outline: "M35 96 34 82 24 78 27 72C19 69 13 62 11 52 7 42 12 32 20 31Q25 29 30 33C25 25 28 10 38 8 49 4 55 13 55 24 56 10 63 4 73 8 83 13 84 25 79 36 85 28 94 30 99 38 105 51 95 66 85 71L88 77 79 81 77 96Z",
+      pads: [[22, 45, 7, 10, -.47], [42, 24, 8, 11, -.18], [69, 24, 8, 11, .19], [91, 46, 7, 10, .37]],
+    },
+  };
+  for (const pose of [...Object.values(hands), ...Object.values(paws)]) {
+    pose.outline = new Path2D(pose.outline);
+    if (pose.lines) pose.lines = new Path2D(pose.lines);
+  }
+  const pawPad = new Path2D("M40 64C40 59 44 55 50 54 51 50 54 48 59 48 64 48 68 51 70 54 76 55 79 60 79 66 79 73 73 76 67 72Q60 69 52 73C46 76 39 72 40 64Z");
+  const wristStripes = new Path2D("M34 82q9 3 16 1-7 6-15 6Zm45-3q-6 5-15 6 6 4 14 1Z");
+
+  const width = 540;
+  const height = 240;
+  ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+  const font = '"PingFang SC", "Microsoft YaHei", sans-serif';
+
+  function label(value, x, y, size, color) {
+    ctx.fillStyle = color;
+    ctx.font = `800 ${size}px ${font}`;
+    ctx.textAlign = "center";
+    ctx.fillText(value, x, y);
+  }
+
+  function gesture(move, pet) {
+    const cat = Boolean(pet);
+    const pose = (cat ? paws : hands)[move];
+    ctx.save();
+    ctx.fillStyle = cat ? pet.paw : "#ffcfad";
+    ctx.strokeStyle = "#563326";
+    ctx.lineWidth = 3.5;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.fill(pose.outline);
+    ctx.stroke(pose.outline);
+    if (cat) {
+      ctx.fillStyle = "#f08d9a";
+      if (move !== "rock") ctx.fill(pawPad);
+      for (const [x, y, rx, ry, tilt] of pose.pads) {
+        ctx.beginPath();
+        ctx.ellipse(x, y, rx, ry, tilt, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = pet.stripe;
+      ctx.fill(wristStripes);
+    }
+    if (pose.lines) {
+      ctx.strokeStyle = cat ? "#a45835" : "#a8745e";
+      ctx.lineWidth = 2.1;
+      ctx.stroke(pose.lines);
+    }
+    ctx.restore();
+  }
+
+  function card(x, cardScale, move, name, moveLabel, pet) {
+    const cat = Boolean(pet);
+    ctx.save();
+    ctx.translate(x, 120);
+    ctx.scale(cardScale, cardScale);
+    ctx.fillStyle = cat ? "#e6a47c" : "#a9c8b7";
+    ctx.beginPath();
+    ctx.roundRect(-87, -95, 174, 197, 24);
+    ctx.fill();
+    ctx.fillStyle = cat ? "#fff2df" : "#eef8f0";
+    ctx.strokeStyle = cat ? "#ad6549" : "#638a76";
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.roundRect(-87, -101, 174, 197, 24);
+    ctx.fill();
+    ctx.stroke();
+    label(name, 0, -66, Math.min(26, 148 / Array.from(name).length), cat ? "#923d25" : "#31614f");
+    ctx.save();
+    ctx.translate(-57, -52);
+    ctx.scale(1.07, 1.07);
+    gesture(move, pet);
+    ctx.restore();
+    label(moveLabel, 0, 79, 24, "#472d22");
+    ctx.restore();
+  }
+
+  return (progress, player, cat, playerLabel, catLabel, pet) => {
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = "#fcdcc1";
+    ctx.fillRect(0, 0, width, height);
+    ctx.strokeStyle = "#fff4df";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let x = -height; x < width; x += 21) {
+      ctx.moveTo(x, height);
+      ctx.lineTo(x + height, 0);
+    }
+    ctx.stroke();
+
+    const eased = 1 - (1 - progress) ** 3;
+    const pop = .66 + .34 * eased + .11 * Math.sin(progress * Math.PI);
+    const shift = (1 - eased) * 37;
+    card(139 - shift, pop, player, "你", playerLabel, false);
+    card(401 + shift, pop, cat, pet.name, catLabel, pet);
+
+    ctx.save();
+    ctx.translate(270, 118);
+    ctx.rotate(-.12);
+    ctx.fillStyle = "#a64229";
+    ctx.beginPath();
+    ctx.roundRect(-31, -24, 62, 48, 14);
+    ctx.fill();
+    label("VS", 0, 9, 26, "#fffaf0");
+    ctx.restore();
+  };
+}
+
+</script>
+<script>
+"use strict";
+
+const GO_STONES_PER_COLOR = 100;
+const goOpponent = (color) => color === "black" ? "white" : "black";
+
+function createCaptureGame(size) {
+  let board = Array(size * size).fill(null);
+  const adjacent = board.map((_, i) => {
+    const neighbors = [];
+    if (i >= size) neighbors.push(i - size);
+    if (i < board.length - size) neighbors.push(i + size);
+    if (i % size > 0) neighbors.push(i - 1);
+    if (i % size < size - 1) neighbors.push(i + 1);
+    return neighbors;
+  });
+  const remaining = { black: GO_STONES_PER_COLOR, white: GO_STONES_PER_COLOR };
+  const captures = { black: 0, white: 0 };
+  let turn = "black";
+  let endReason = null;
+  let skipped = null;
+  let last = null;
+  let lastCapture = null;
+  let legal = findMoves(turn);
+
+  function inspectGroup(position, index) {
+    const color = position[index];
+    const stones = new Set([index]);
+    const liberties = new Set();
+    for (const stone of stones) {
+      for (const near of adjacent[stone]) {
+        if (position[near] === color) stones.add(near);
+        if (position[near] === null) liberties.add(near);
+      }
+    }
+    return { stones, liberties };
+  }
+
+  function findMoves(color) {
+    const moves = new Set();
+    if (remaining[color]) {
+      for (let i = 0; i < board.length; i++) {
+        if (board[i] === null) moves.add(i);
+      }
+    }
+    return moves;
+  }
+
+  function resolveMove(position, index, color) {
+    const next = position.slice();
+    next[index] = color;
+    const opponent = goOpponent(color);
+    const checked = new Set();
+    const eaten = [];
+    for (const neighbor of adjacent[index]) {
+      if (next[neighbor] !== opponent || checked.has(neighbor)) continue;
+      const group = inspectGroup(next, neighbor);
+      for (const stone of group.stones) checked.add(stone);
+      if (!group.liberties.size) eaten.push(...group.stones);
+    }
+    // Judge both colors before removing any captured stones.
+    const ownGroup = inspectGroup(next, index);
+    const lost = ownGroup.liberties.size ? [] : [...ownGroup.stones];
+    for (const stone of eaten) next[stone] = null;
+    for (const stone of lost) next[stone] = null;
+    return { board: next, eaten: eaten.length, lost: lost.length, liberties: ownGroup.liberties.size };
+  }
+
+  function finish(reason = "manual") {
+    endReason ??= reason;
+    legal.clear();
+  }
+
+  function play(index) {
+    if (!legal.has(index)) return false;
+    const move = resolveMove(board, index, turn);
+    const opponent = goOpponent(turn);
+    board = move.board;
+    last = index;
+    lastCapture = { [turn]: move.eaten, [opponent]: move.lost };
+    remaining[turn]--;
+    captures[turn] += move.eaten;
+    captures[opponent] += move.lost;
+    skipped = null;
+    if (!remaining.black && !remaining.white) {
+      finish("supply");
+      return true;
+    }
+    turn = opponent;
+    legal = findMoves(turn);
+    if (legal.size === 0) {
+      skipped = turn;
+      turn = goOpponent(turn);
+      legal = findMoves(turn);
+      if (legal.size === 0) finish("blocked");
+    }
+    return true;
+  }
+
+  function forEachGroup(position, visit) {
+    const seen = new Set();
+    for (let index = 0; index < position.length; index++) {
+      if (position[index] === null || seen.has(index)) continue;
+      const group = inspectGroup(position, index);
+      for (const stone of group.stones) seen.add(stone);
+      visit(position[index], group);
+    }
+  }
+
+  const captureValue = 28;
+
+  function rankMoves(position, color, limit) {
+    const urgency = new Float64Array(position.length);
+    forEachGroup(position, (groupColor, { stones, liberties }) => {
+      if (liberties.size > 2) return;
+      const weight = Math.min(stones.size, 10);
+      const bonus = liberties.size === 1
+        ? groupColor === color ? 5 + 4 * weight : 3 * weight
+        : 1 + .6 * weight;
+      for (const liberty of liberties) urgency[liberty] += bonus;
+    });
+    const moves = [];
+    for (let index = 0; index < position.length; index++) {
+      if (position[index] !== null) continue;
+      const move = resolveMove(position, index, color);
+      const row = Math.floor(index / size);
+      const column = index % size;
+      const edge = Math.min(row, column, size - 1 - row, size - 1 - column);
+      const contact = adjacent[index].filter((near) => position[near] !== null).length;
+      const shape = move.liberties === 1 ? -8 : Math.min(move.liberties, 6);
+      const tactical = move.lost ? 0 : urgency[index] + contact * .4;
+      const score = (move.eaten - move.lost) * captureValue + shape + tactical + Math.min(edge, 3) * .5;
+      moves.push({ index, score, ...move });
+    }
+    moves.sort((a, b) => b.score - a.score);
+    return moves.slice(0, limit);
+  }
+
+  function evaluate(position, root, balance) {
+    let score = balance * captureValue;
+    forEachGroup(position, (color, { stones, liberties }) => {
+      const count = stones.size;
+      const air = liberties.size;
+      let safety = Math.min(air, count + 4) * .6 + Math.sqrt(count) * 1.1;
+      if (air === 1) safety -= 6 + 2.5 * count;
+      if (air === 2) safety -= 1.5 + .65 * count;
+      score += color === root ? safety : -safety;
+    });
+    return score;
+  }
+
+  function findAdvancedMove(rootMoves) {
+    const root = turn;
+    const opponent = goOpponent(root);
+    const deadline = performance.now() + 240;
+    const initialBalance = captures[root] - captures[opponent];
+    let expired = false;
+
+    // Limit the search to promising moves and keep the last fully evaluated depth.
+    function search(position, stock, color, balance, depth, alpha, beta) {
+      if (performance.now() >= deadline) {
+        expired = true;
+        return 0;
+      }
+      if ((!stock.black && !stock.white) || !position.includes(null)) {
+        return Math.sign(balance) * 10000 + balance * captureValue;
+      }
+      if (!depth) return evaluate(position, root, balance);
+      const next = goOpponent(color);
+      if (!stock[color]) return search(position, stock, next, balance, depth, alpha, beta);
+      const nextStock = { ...stock, [color]: stock[color] - 1 };
+      const maximizing = color === root;
+      let best = maximizing ? -Infinity : Infinity;
+      for (const move of rankMoves(position, color, depth === 1 ? 6 : 8)) {
+        const difference = (move.eaten - move.lost) * (maximizing ? 1 : -1);
+        const score = search(move.board, nextStock, next, balance + difference, depth - 1, alpha, beta);
+        if (expired) break;
+        if (maximizing) {
+          best = Math.max(best, score);
+          alpha = Math.max(alpha, best);
+        } else {
+          best = Math.min(best, score);
+          beta = Math.min(beta, best);
+        }
+        if (alpha >= beta) break;
+      }
+      return best;
+    }
+
+    const stock = { ...remaining, [root]: remaining[root] - 1 };
+    let chosen = rootMoves[0];
+    for (let depth = 2; depth <= 4; depth++) {
+      let bestScore = -Infinity;
+      let bestMove = chosen;
+      const order = [chosen, ...rootMoves.filter((move) => move !== chosen)];
+      for (const move of order) {
+        const balance = initialBalance + move.eaten - move.lost;
+        const score = search(move.board, stock, opponent, balance, depth - 1, bestScore, Infinity);
+        if (expired) break;
+        if (score > bestScore) {
+          bestScore = score;
+          bestMove = move;
+        }
+      }
+      if (expired) break;
+      chosen = bestMove;
+    }
+    return chosen.index;
+  }
+
+  function pickMove(level = "intermediate") {
+    if (legal.size < 2) return legal.values().next().value;
+    if (level === "beginner") {
+      const choices = [...legal];
+      return choices[Math.floor(Math.random() * choices.length)];
+    }
+    const ranked = rankMoves(board, turn, level === "advanced" ? 14 : 1);
+    return level === "advanced" ? findAdvancedMove(ranked) : ranked[0].index;
+  }
+
+  return {
+    get board() { return board; },
+    get turn() { return turn; },
+    get endReason() { return endReason; },
+    get skipped() { return skipped; },
+    get last() { return last; },
+    get lastCapture() { return lastCapture; },
+    remaining,
+    captures,
+    canPlay: (index) => legal.has(index),
+    pickMove,
+    play,
+    finish,
+  };
+}
+
+</script>
+<script>
+"use strict";
+
+const breeds = new Map([
+  ["orange", "橘猫"], ["ragdoll", "布偶猫"], ["blue", "英短蓝猫"], ["calico", "三花猫"],
+  ["siamese", "暹罗猫"], ["silver", "美短银虎斑"], ["tuxedo", "燕尾服猫"], ["white", "异瞳白猫"],
+  ["bengal", "孟加拉豹猫"], ["golden", "金渐层"], ["tortie", "玳瑁猫"], ["pinto", "奶牛猫"],
+]);
+const defaultPet = { name: "团子", breed: "orange" };
+const nameLength = value => Array.from(value.trim()).length;
+
+function validPetName(value) {
+  return typeof value === "string" && /[^\s\p{Cf}]/u.test(value) && nameLength(value) <= 6;
+}
+
+function showPetGreeting(name) {
+  heading.querySelector("span").textContent = name;
+  heading.style.setProperty("--letters", Math.max(5, nameLength(name) + 3));
+  stageTag.textContent = name + "在线";
+}
+
+function createProfile(onSave) {
+  const dialog = get("profile");
+  const input = get("pet-name");
+  const grid = get("breeds");
+  const portrait = get("pet-portrait");
+  const art = stage.querySelector(".cat-art");
+  const head = art.querySelector(".cat-head");
+  const gamePortraits = document.querySelectorAll(".game-portrait");
+  const labels = document.querySelectorAll("[data-pet-name]");
+  let current;
+  let selected;
+  let mode;
+  const icons = new Map();
+
+  // Reuse the actual game artwork without duplicating SVG ids or wardrobe controls.
+  for (const avatar of gamePortraits) avatar.append(head.cloneNode(true));
+  for (const part of art.querySelectorAll(":scope > ellipse, .decor, .cat-body, .cat-head")) {
+    portrait.append(part.cloneNode(true));
+  }
+  for (const [id, label] of breeds) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.breed = id;
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "95 44 286 240");
+    icon.setAttribute("aria-hidden", "true");
+    const face = head.cloneNode(true);
+    face.querySelectorAll(".costume, .ears-down, .face:not(.face-happy)").forEach(part => part.remove());
+    icon.append(face);
+    icons.set(id, icon);
+    button.append(icon, label);
+    button.addEventListener("click", () => preview(id));
+    grid.append(button);
+  }
+
+  function preview(id) {
+    selected = id;
+    portrait.dataset.breed = id;
+    for (const button of grid.children) {
+      button.setAttribute("aria-pressed", button.dataset.breed === id);
+    }
+    const count = nameLength(input.value);
+    get("name-count").textContent = count + " / 6";
+    get("name-error").textContent = count > 6 ? "名字最多 6 个字哦" :
+      validPetName(input.value) ? "" : "给猫咪起个名字吧";
+    get("pet-save").disabled = !validPetName(input.value);
+    get("pet-caption").textContent = breeds.get(id) + (validPetName(input.value) ? " · " + input.value.trim() : "");
+  }
+
+  function open(pet, action) {
+    mode = action;
+    get("adopt-note").hidden = mode !== "adopt";
+    get("restore-note").hidden = mode !== "restore";
+    get("pet-save").textContent = { adopt: "确认领养", edit: "保存", restore: "确认补回 5 级" }[mode];
+    get("pet-reset").textContent = mode === "edit" ? "恢复橘猫团子" : "重新选择";
+    input.value = pet?.name ?? "";
+    preview(pet?.breed ?? defaultPet.breed);
+    get("name-error").textContent = "";
+    dialog.showModal();
+  }
+  input.addEventListener("input", () => preview(selected));
+  get("pet-reset").addEventListener("click", () => {
+    input.value = mode === "edit" ? defaultPet.name : "";
+    preview(defaultPet.breed);
+    input.focus();
+  });
+  get("profile-close").addEventListener("click", () => dialog.close());
+  get("profile-form").addEventListener("submit", event => {
+    event.preventDefault();
+    if (!validPetName(input.value)) return;
+    onSave({ name: input.value.trim(), breed: selected }, mode);
+    dialog.close();
+    get("edit-pet").focus({ preventScroll: true });
+  });
+
+  function catCard(pet, level) {
+    const card = document.createElement("li");
+    card.dataset.breed = pet.breed;
+    const name = document.createElement("strong");
+    name.textContent = pet.name;
+    const breed = document.createElement("span");
+    breed.textContent = breeds.get(pet.breed);
+    const status = document.createElement("small");
+    status.textContent = level ? (level === 5 ? "当前 · 已养成" : "正在养 · " + level + " 级") : "已养成";
+    if (level) card.setAttribute("aria-current", "true");
+    card.append(icons.get(pet.breed).cloneNode(true), name, breed, status);
+    return card;
+  }
+
+  function render({ name, breed, level, family }) {
+    if (current?.name === name && current.breed === breed && current.level === level &&
+        current.family === family && current.count === family.length) return;
+    current = { name, breed, level, family, count: family.length };
+    // At level 5 the active cat is already the newest entry in the album.
+    const previous = family.length - (level === 5 ? 1 : 0);
+    get("cat-count").textContent = previous + 1;
+    get("grown-count").textContent = family.length;
+    const list = get("cat-list");
+    list.replaceChildren(catCard(current, level));
+    for (let i = previous - 1; i >= 0; i--) list.append(catCard(family[i]));
+    stage.dataset.breed = breed;
+    for (const avatar of gamePortraits) avatar.closest("dialog").dataset.breed = breed;
+    for (const label of labels) label.textContent = name;
+    get("pet-label").textContent = breeds.get(breed) + " · " + name;
+    get("wardrobe").setAttribute("aria-label", name + "的衣柜");
+    if (screen === "lobby") showPetGreeting(name);
+  }
+  return { open, render };
+}
+
+</script>
+<script>
+"use strict";
+
+const goRewards = { beginner: 15, intermediate: 25, advanced: 40 };
+
+function createHome() {
+  const key = "tuanzi.home.v2";
+  const legacyKey = "tuanzi.home.v1";
+  const games = { rps: "石头剪刀布", ttt: "井字棋", go: "围棋" };
+  const defaults = {
+    ...defaultPet,
+    fish: 5, xp: 0, level: 1, highestLevel: 1,
+    rps: 0, ttt: 0, go: 0, streak: 0, best: 0,
+    master: false, twenty: false, item: "", sound: true,
+  };
+  const feed = get("feed-button");
+  const wardrobe = [...get("wardrobe").querySelectorAll("button")];
+  const sound = get("sound");
+  let fullness = 0;
+  let audio;
+  let saved = true;
+  let data = { ...defaults, family: [] };
+  const unlocked = () => data.highestLevel === 5;
+  const canAdopt = () => data.level === 5;
+  const profile = createProfile((pet, mode) => {
+    if (mode === "restore") {
+      if (!data.offerRestore) return;
+      Object.assign(data, pet);
+      markGrown();
+      fullness = 0;
+    } else if (mode === "adopt") {
+      if (!canAdopt()) return;
+      delete data.offerRestore;
+      delete data.nextPet;
+      data.level = 1;
+      data.xp = 0;
+      fullness = 0;
+    } else if (!unlocked() || canAdopt()) {
+      return;
+    }
+    Object.assign(data, pet);
+    stage.dataset.mood = "happy";
+    bubble.textContent = "我是" + pet.name + "，喵！";
+    save();
+  });
+
+  // Collect outfits after createProfile has built all the game portraits.
+  const accessories = document.querySelectorAll(".costume use");
+
+  get("edit-pet").addEventListener("click", () => {
+    if (!unlocked()) return;
+    if (canAdopt()) profile.open(data.nextPet, "adopt");
+    else profile.open(data, "edit");
+  });
+  for (const id of ["adopt-pet", "next-pet"]) {
+    get(id).addEventListener("click", () => {
+      if (canAdopt()) profile.open(data.nextPet, "adopt");
+    });
+  }
+  get("restore-pet").addEventListener("click", () => {
+    if (data.offerRestore) profile.open(canAdopt() ? data.nextPet : data, "restore");
+  });
+
+  const canWear = button => Number(button.dataset.level) <= data.highestLevel;
+  const validPet = pet => breeds.has(pet?.breed) && validPetName(pet.name);
+
+  function markGrown() {
+    data.level = data.highestLevel = 5;
+    data.xp = 0;
+    data.family.push({ name: data.name, breed: data.breed });
+    delete data.offerRestore;
+  }
+
+  function load(value, legacy = false) {
+    const stored = JSON.parse(value);
+    data = { ...defaults };
+    for (const [name, fallback] of Object.entries(defaults)) {
+      const v = stored?.[name];
+      if (typeof v !== typeof fallback) continue;
+      if (typeof v === "number" && (!Number.isSafeInteger(v) || v < 0)) continue;
+      data[name] = v;
+    }
+    if (!breeds.has(data.breed)) data.breed = defaults.breed;
+    data.name = validPetName(data.name) ? data.name.trim() : defaults.name;
+    data.level = Math.max(1, Math.min(5, data.level));
+    data.xp %= 5;
+    data.highestLevel = Math.max(data.level, Math.min(5, data.highestLevel));
+    data.family = Array.isArray(stored?.family) ? stored.family.filter(validPet) : [];
+    if (data.family.length) data.highestLevel = 5;
+    if (validPet(stored?.nextPet)) data.nextPet = stored.nextPet;
+    // Keep a pre-unlock custom pet as the first adoption preset, not a lost save.
+    if (!data.family.length && (data.name !== defaultPet.name || data.breed !== defaultPet.breed)) {
+      if (unlocked()) {
+        data.family.push({ ...defaultPet });
+      } else {
+        data.nextPet = { name: data.name, breed: data.breed };
+        Object.assign(data, defaultPet);
+      }
+    }
+    // v1 archived a cat only at adoption. In v2 the current adult is already in family.
+    if (legacy && unlocked()) {
+      if (data.level === 5 || !data.family.length) markGrown();
+      if (data.level < 5 || data.family.length === 1) data.offerRestore = true;
+    } else if (stored?.offerRestore === true) {
+      data.offerRestore = true;
+    }
+    if (stored?.meals === 1 || stored?.meals === 2) {
+      for (let i = 0; i < stored.meals; i++) completeMeal();
+    }
+    if (!wardrobe.some(button => button.dataset.item === data.item && canWear(button))) data.item = "";
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(key, JSON.stringify(data));
+      saved = true;
+    } catch {
+      saved = false;
+    }
+    render();
+  }
+
+  function meter(id, value) {
+    const bar = get(id);
+    [...bar.children].forEach((slot, i) => slot.classList.toggle("filled", i < value));
+    bar.setAttribute("aria-valuenow", value);
+    get(id + "-count").textContent = value + "/5";
+  }
+
+  function render() {
+    const max = data.level === 5;
+    profile.render(data);
+    get("edit-pet").disabled = !unlocked();
+    get("unlock-hint").hidden = unlocked();
+    get("adopt-pet").hidden = !canAdopt();
+    get("restore-pet").hidden = !data.offerRestore;
+    get("level").textContent = max ? "5 级 · 满级" : data.name + " " + data.level + " 级";
+    get("fish").textContent = data.fish;
+    meter("xp", max ? 5 : data.xp);
+    meter("fullness", fullness);
+    feed.disabled = fullness === 5 || !data.fish;
+    get("next-pet").hidden = !max;
+    const progress = max ? "满级啦！可以领养下一只猫了" : "再喂饱 " + (5 - data.xp) + " 餐升级";
+    get("next-meal").hidden = fullness !== 5;
+    get("meal-hint").textContent = !saved ? "无法存档，刷新会失去本次进度" :
+      fullness === 5 || max ? progress : progress + (data.fish ? " · 每餐加一格经验" : " · 去赢小鱼干吧！");
+
+    get("wardrobe-hint").textContent = data.name + "的衣柜 · " +
+      (data.highestLevel === 5 ? "再点一次摘下" : "每升一级解锁一件");
+    for (const button of wardrobe) {
+      button.disabled = !canWear(button);
+      button.setAttribute("aria-pressed", data.item === button.dataset.item);
+    }
+    for (const item of accessories) {
+      item.classList.toggle("worn", item.dataset.item === data.item);
+    }
+    sound.setAttribute("aria-pressed", data.sound);
+    sound.title = data.sound ? "关闭音效" : "打开音效";
+    get("streak").textContent = data.streak;
+    get("best").textContent = data.best;
+    get("wins").textContent = data.rps + data.ttt + data.go;
+    const missing = Object.keys(games).filter(id => !data[id]);
+    get("allround-hint").textContent = missing.length ?
+      "还差：" + missing.map(id => games[id]).join("、") : "三种对战都赢过啦！";
+    for (const id of ["master", "twenty", "allround"]) {
+      const lit = id === "allround" ? !missing.length : data[id];
+      get(id).classList.toggle("lit", lit);
+      get(id).dataset.status = lit ? "已点亮" : "未达成";
+    }
+  }
+
+  function completeMeal() {
+    if (data.level === 5) return "吃饱啦！摸摸我的头吧！";
+    data.xp++;
+    if (data.xp < 5) return "吃饱啦，经验加一格！";
+    data.xp = 0;
+    data.level++;
+    const newLevel = data.level > data.highestLevel;
+    if (data.level === 5) markGrown();
+    if (newLevel) {
+      data.highestLevel = data.level;
+      const outfit = wardrobe.find(button => Number(button.dataset.level) === data.level);
+      return data.level + " 级啦！解锁" + outfit.textContent.trim() + "！";
+    }
+    return "长大啦！我现在 " + data.level + " 级！";
+  }
+
+  feed.addEventListener("click", () => {
+    if (fullness >= 5 || !data.fish) return;
+    fullness++;
+    data.fish--;
+    stage.dataset.mood = fullness === 5 ? "smug" : "happy";
+    bubble.textContent = fullness === 5 ? completeMeal() : "啊呜！吃了 " + fullness + " 条小鱼干啦！";
+    save();
+  });
+
+  get("next-meal").addEventListener("click", () => {
+    if (fullness !== 5) return;
+    fullness = 0;
+    stage.dataset.mood = "happy";
+    bubble.textContent = data.fish ? "下一餐开饭啦！" : "来玩游戏，赢小鱼干吧！";
+    render();
+    (feed.disabled ? get("pet-button") : feed).focus();
+  });
+
+  for (const button of wardrobe) {
+    button.addEventListener("click", () => {
+      if (!canWear(button)) return;
+      data.item = data.item === button.dataset.item ? "" : button.dataset.item;
+      stage.dataset.mood = "happy";
+      bubble.textContent = data.item ? "我的" + button.textContent.trim() + "好看吗？" : "还是毛茸茸的我！";
+      save();
+    });
+  }
+
+  function record(id, winner, { difficulty, steps } = {}) {
+    const won = winner === "player";
+    let fish = 5;
+    if (id === "go") fish = goRewards[difficulty] ?? goRewards.beginner;
+    if (id === "memory") fish = steps <= 10 ? 20 : steps <= 20 ? 1 : 0;
+    const awards = [];
+    if (id !== "memory") {
+      data.streak = won ? data.streak + 1 : 0;
+      data.best = Math.max(data.best, data.streak);
+      if (won) {
+        data[id]++;
+        if (id === "go" && difficulty === "advanced" && !data.master) {
+          data.master = true;
+          awards.push("棋圣猫");
+        }
+        if (data[id] === 1 && data.rps && data.go && data.ttt) awards.push("全能玩家");
+      }
+    }
+    if (won) data.fish += fish;
+    save();
+    if (!won) return "";
+    const reward = fish ? " 小鱼干 +" + fish : " 超过 20 次，这次没有小鱼干。";
+    const streak = data.streak > 1 && id !== "memory" ? " · " + data.streak + " 连胜" : "";
+    return reward + streak + (awards.length ? " · 解锁" + awards.join("、") : "");
+  }
+
+  function reachTwenty() {
+    if (data.twenty) return;
+    data.twenty = true;
+    save();
+    bubble.textContent = "点亮成就：算命到 20 岁！";
+  }
+
+  function playSound(stone = false) {
+    if (!data.sound || !window.AudioContext) return;
+    try {
+      audio ??= new AudioContext();
+      if (audio.state === "suspended") audio.resume().catch(() => {});
+      const now = audio.currentTime;
+      const tone = audio.createOscillator();
+      const gain = audio.createGain();
+      tone.frequency.setValueAtTime(stone ? 1150 : 650, now);
+      tone.frequency.exponentialRampToValueAtTime(stone ? 395 : 980, now + .04);
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(stone ? .11 : .06, now + .003);
+      gain.gain.exponentialRampToValueAtTime(.0001, now + .12);
+      tone.connect(gain).connect(audio.destination);
+      tone.start();
+      tone.stop(now + .13);
+    } catch {
+      // Audio may be unavailable in a restricted browser.
+    }
+  }
+  sound.addEventListener("click", () => {
+    data.sound = !data.sound;
+    save();
+    playSound();
+  });
+  document.addEventListener("click", event => {
+    const button = event.target.closest("button");
+    if (button && !button.matches("#sound, .go-point, .ttt-cell, :disabled")) playSound();
+  }, true);
+
+  try {
+    const current = localStorage.getItem(key);
+    load(current ?? localStorage.getItem(legacyKey), current === null);
+    save();
+  } catch {
+    data = { ...defaults, family: [] };
+    saved = false;
+    render();
+  }
+  window.addEventListener("storage", event => {
+    if (event.key !== key || !event.newValue) return;
+    const previousCount = data.family.length;
+    const wasGrown = canAdopt();
+    load(event.newValue);
+    if (data.family.length !== previousCount || wasGrown !== canAdopt()) {
+      fullness = 0;
+      get("profile").close();
+    }
+    render();
+  });
+  return { get name() { return data.name; }, record, reachTwenty, stone: () => playSound(true), full: () => fullness === 5 };
+}
+
+</script>
+<script>
+"use strict";
+
+function createMemoryGame() {
+  const dialog = get("memory");
+  const board = get("cards");
+  const status = get("memory-status");
+  const again = get("memory-again");
+  const icons = {
+    bow: "蝴蝶结", crown: "小皇冠", magic: "魔法帽",
+    shades: "小墨镜", crystal: "水晶球", scissors: "剪刀",
+  };
+  const picture = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+  let first, timer, steps, pairs;
+
+  function update() {
+    status.textContent = `配对 ${pairs}/6 · 已翻 ${steps} 次`;
+  }
+
+  function reveal(card, up) {
+    const id = card.dataset.icon;
+    card.disabled = up;
+    card.innerHTML = picture(up ? id : "paw");
+    card.setAttribute("aria-label", `第 ${card.dataset.number} 张：${up ? icons[id] : "未翻开"}`);
+  }
+
+  function flip(card) {
+    if (timer || card.disabled) return;
+    reveal(card, true);
+    if (!first) {
+      first = card;
+      return;
+    }
+    const previous = first;
+    first = null;
+    steps++;
+    if (card.dataset.icon === previous.dataset.icon) {
+      pairs++;
+      previous.classList.add("paired");
+      card.classList.add("paired");
+    } else {
+      timer = setTimeout(() => {
+        reveal(previous, false);
+        reveal(card, false);
+        timer = null;
+      }, 850);
+    }
+    update();
+    if (pairs === 6) {
+      status.textContent = `用了 ${steps} 次全找齐啦！` + home.record("memory", "player", { steps });
+      again.textContent = "再来一局";
+      again.focus();
+    }
+  }
+
+  function deal() {
+    clearTimeout(timer);
+    first = timer = null;
+    steps = pairs = 0;
+    again.textContent = "重新洗牌";
+    const deck = [...Object.keys(icons), ...Object.keys(icons)];
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    board.replaceChildren(...deck.map((icon, index) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.dataset.icon = icon;
+      card.dataset.number = index + 1;
+      reveal(card, false);
+      card.addEventListener("click", () => flip(card));
+      return card;
+    }));
+    update();
+  }
+
+  get("memory-button").addEventListener("click", () => {
+    deal();
+    dialog.showModal();
+  });
+  again.addEventListener("click", deal);
+  get("memory-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => clearTimeout(timer));
+}
+
+</script>
+<script>
+"use strict";
+
+const moves = {
+  rock: { label: "石头", beats: "scissors" },
+  scissors: { label: "剪刀", beats: "paper" },
+  paper: { label: "布", beats: "rock" },
+};
+const moveIds = Object.keys(moves);
+const reactions = {
+  player: { mood: "sad", get line() { return "呜，" + home.name + "输了……"; }, result: "你赢啦！" },
+  cat: { mood: "smug", line: "嘿嘿，我赢啦！", get result() { return home.name + "赢啦！"; } },
+  draw: { mood: "draw", line: "咦，一模一样！", result: "平局！" },
+};
+const scores = { player: 0, cat: 0, draw: 0 };
+const fortuneLines = ["刚出生", "刚满月", "不是人", "是鬼魂", "上天堂", "下地狱"];
+const digits = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+let round = null;
+let screen = "lobby";
+let fortune = null;
+let duelFrame = null;
+let afterDuel = null;
+
+const get = (id) => document.getElementById(id);
+const stage = get("stage");
+const heading = get("headline");
+const homeHeading = heading.innerHTML;
+const intro = get("intro");
+const homeIntro = intro.innerHTML;
+const stageTag = get("stage-tag");
+const scoreboard = get("scoreboard");
+const choices = [...document.querySelectorAll(".choice")];
+const moveTitle = get("move-title");
+const bubble = get("bubble");
+const result = get("result");
+const reset = get("reset-button");
+const start = get("start-button");
+const fortuneStart = get("fortune-button");
+const tttStart = get("ttt-button");
+const goStart = get("go-button");
+const fortuneInput = get("fortune-input");
+const fortuneRestart = get("fortune-restart");
+const duel = get("duel");
+const duelReaction = get("duel-reaction");
+const duelMoves = get("duel-moves");
+const duelOutcome = get("duel-outcome");
+const again = get("again-button");
+const drawDuel = createDuelRenderer(get("duel-canvas"));
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const home = createHome();
+const ticTacToe = createTicTacToe();
+createGoGame();
+createMemoryGame();
+setupPetting();
+
+function setupPetting() {
+  const heart = get("pet-heart");
+
+  get("pet-button").addEventListener("click", () => {
+    if (!home.full()) {
+      stage.dataset.mood = "draw";
+      bubble.textContent = "还没吃饱呢，先喂一喂我吧。";
+      return;
+    }
+    stage.dataset.mood = "smug";
+    bubble.textContent = "呼噜噜，好开心呀！";
+    if (!reducedMotion.matches) {
+      heart.animate([
+        { opacity: 0, transform: "translateY(12px)" },
+        { opacity: 1, offset: .2 },
+        { opacity: 1, offset: .65 },
+        { opacity: 0, transform: "translateY(-24px)" },
+      ], 1000);
+    }
+  });
+}
+
+function describeMoves(player, cat) {
+  return `你出${moves[player].label}，${home.name}出${moves[cat].label}。`;
+}
+
+function fortuneLine(index) {
+  if (index < fortuneLines.length) return fortuneLines[index];
+  const age = index - fortuneLines.length + 1;
+  if (age === 2) return "两岁";
+  if (age < 10) return digits[age] + "岁";
+  if (age < 100) {
+    const tens = Math.floor(age / 10);
+    return (tens === 1 ? "" : digits[tens]) + "十" + digits[age % 10] + "岁";
+  }
+  return age + "岁";
+}
+
+function fortuneResult(line) {
+  return `「${fortune.phrase}」算到：${line}`;
+}
+
+function renderRound() {
+  const reaction = round && reactions[round.winner];
+  stage.dataset.mood = reaction?.mood ?? "happy";
+  bubble.textContent = reaction?.line ?? "准备好了吗？";
+  result.textContent = round
+    ? describeMoves(round.player, round.cat) + reaction.result
+    : "点一个图标，" + home.name + "也会同时出招。";
+  for (const player of Object.keys(scores)) {
+    get("score-" + player).textContent = scores[player];
+  }
+  reset.disabled = !round;
+}
+
+function renderFortuneRound() {
+  const line = fortuneLine(fortune.index);
+  stage.dataset.mood = fortune.complete ? "draw" : "happy";
+  bubble.textContent = fortune.complete ? "算出来啦，喵！" : `${home.name}说：${line}`;
+  if (fortune.index === fortuneLines.length + 19) home.reachTwenty();
+  get("fortune-round").textContent = `第 ${fortune.index + 1} 回合`;
+  get("fortune-line").textContent = line;
+  moveTitle.textContent = fortune.complete ? "算命结果" : "听" + home.name + "说，再一起出招";
+  get("choices").hidden = fortune.complete;
+  fortuneRestart.hidden = !fortune.complete;
+  result.textContent = fortune.complete ? fortuneResult(line) : "出得不一样就继续，出得一样就停。";
+}
+
+function createTicTacToe() {
+  const lines = [
+    [0, 1, 2], [3, 4, 5], [6, 7, 8],
+    [0, 3, 6], [1, 4, 7], [2, 5, 8],
+    [0, 4, 8], [2, 4, 6],
+  ];
+  const marks = { o: "蓝色圆形", x: "红色叉叉" };
+  const boardElement = get("ttt-board");
+  const cells = [...boardElement.querySelectorAll(".ttt-cell")];
+  const pieces = cells.map((cell) => cell.querySelector(".ttt-mark"));
+  const picks = [...get("ttt-picker").querySelectorAll("[data-pick]")];
+  const status = get("ttt-status");
+  let board;
+  let player;
+  let turn;
+  let catTimer;
+
+  const other = (mark) => mark === "o" ? "x" : "o";
+  const winningLine = (squares, mark) => lines.find((line) => line.every((i) => squares[i] === mark));
+
+  function render() {
+    const line = winningLine(board, turn);
+    const full = board.every(Boolean);
+    const playerTurn = Boolean(player && turn === player && !line && !full);
+    for (const [i, cell] of cells.entries()) {
+      const mark = board[i];
+      pieces[i].dataset.mark = mark ?? "";
+      cell.toggleAttribute("data-winning", line?.includes(i) ?? false);
+      cell.setAttribute("aria-disabled", String(!playerTurn || Boolean(mark)));
+      const label = `第 ${Math.floor(i / 3) + 1} 行，第 ${i % 3 + 1} 列：${marks[mark] ?? "空格"}`;
+      cell.setAttribute("aria-label", line?.includes(i) ? label + "，连成三个" : label);
+    }
+
+    const winner = line ? turn === player ? "player" : "cat" : full ? "draw" : null;
+    const reaction = winner && reactions[winner];
+    status.textContent = !player ? "" : winner === "draw" ? "平局！九格都下满啦。" :
+      reaction ? reaction.result : playerTurn ? "轮到你啦！选一个空格。" : "轮到" + home.name + "啦，等它下棋。";
+    stage.dataset.mood = reaction?.mood ?? "happy";
+    bubble.textContent = winner === "draw" ? "这局打成平手啦！" :
+      reaction?.line ?? (player ? "来连成三个吧！" : "你想用哪种棋子？");
+    return winner;
+  }
+
+  function stop() {
+    clearTimeout(catTimer);
+  }
+
+  function playTurn(index) {
+    board[index] = turn;
+    home.stone();
+    if (!winningLine(board, turn) && board.includes(null)) turn = other(turn);
+    const winner = render();
+    if (winner) status.textContent += home.record("ttt", winner);
+    else queueCatTurn();
+  }
+
+  function queueCatTurn() {
+    if (turn === player || winningLine(board, turn) || board.every(Boolean)) return;
+    catTimer = setTimeout(() => {
+      const empty = cells.map((_, i) => i).filter((i) => board[i] === null);
+      const completingMove = (mark) => empty.find((i) => {
+        const next = board.slice();
+        next[i] = mark;
+        return winningLine(next, mark);
+      });
+      const index = completingMove(turn) ?? completingMove(player) ??
+        empty[Math.floor(Math.random() * empty.length)];
+      playTurn(index);
+    }, 480);
+  }
+
+  function startRound(mark) {
+    stop();
+    player = mark;
+    turn = "o";
+    board = Array(9).fill(null);
+    get("ttt-picker").hidden = Boolean(mark);
+    get("ttt-match-info").hidden = !mark;
+    get("ttt-sides").textContent = mark ? `你：${marks[mark]} · ${home.name}：${marks[other(mark)]}` : "";
+    render();
+    if (mark) {
+      cells[0].focus({ preventScroll: true });
+      queueCatTurn();
+    }
+  }
+
+  for (const [i, cell] of cells.entries()) {
+    cell.addEventListener("click", () => {
+      if (cell.getAttribute("aria-disabled") === "false") playTurn(i);
+    });
+  }
+  for (const pick of picks) {
+    pick.addEventListener("click", () => startRound(pick.dataset.pick));
+  }
+  get("ttt-again").addEventListener("click", () => startRound(player));
+  get("ttt-change").addEventListener("click", () => {
+    startRound(null);
+    picks[0].focus();
+  });
+
+  return { open: () => startRound(null), stop };
+}
+
+function createGoGame() {
+  const dialog = get("go-dialog");
+  const boardElement = get("go-board");
+  const sizeSelect = get("go-size");
+  const difficultySelect = get("go-difficulty");
+  const difficultyHint = get("go-difficulty-hint");
+  get("go-rewards").textContent = [...difficultySelect.options]
+    .map(option => option.textContent + " " + goRewards[option.value] + " 条").join("、");
+  get("go-max-reward").textContent = Math.max(...Object.values(goRewards));
+  const status = get("go-status");
+  const startGame = get("go-start");
+  const endGame = get("go-end");
+  const rematch = get("go-again");
+  const close = get("go-close");
+  const colors = { black: "黑子", white: "白子" };
+  const difficultyHints = {
+    beginner: "随机下棋，适合练习。",
+    intermediate: "会找机会吃子，也会救自己的棋。",
+    advanced: "会先想几步，小心它设下的陷阱！",
+  };
+  let player;
+  let size;
+  let game;
+  let started = false;
+  let tabIndex = 0;
+  let points = [];
+  let catTimer;
+
+  const playing = () => started && !game.endReason;
+  const owner = (color) => color === player ? "你" : home.name;
+
+  function render() {
+    const playerTurn = playing() && game.turn === player;
+    for (const [i, { button, stone }] of points.entries()) {
+      const color = game.board[i];
+      stone.dataset.color = color ?? "";
+      button.toggleAttribute("data-last", game.last === i);
+      button.setAttribute("aria-disabled", String(!playerTurn || !game.canPlay(i)));
+      const label = colors[color] ?? "空位";
+      button.setAttribute("aria-label", `第 ${Math.floor(i / size) + 1} 行，第 ${i % size + 1} 列：${label}`);
+    }
+    for (const color of Object.keys(colors)) {
+      get(`go-${color}-name`).textContent = `${owner(color)} · ${colors[color]}`;
+      get(`go-${color}-left`).textContent = game.remaining[color];
+      get(`go-${color}-captures`).textContent = game.captures[color];
+    }
+    sizeSelect.disabled = playing();
+    difficultySelect.disabled = playing();
+    startGame.hidden = started;
+    endGame.hidden = !playing();
+    rematch.hidden = !game.endReason;
+    close.hidden = playing();
+    if (game.endReason) {
+      const yours = game.captures[player];
+      const theirs = game.captures[goOpponent(player)];
+      const winner = yours === theirs ? "平局！" : yours > theirs ? "你赢啦！" : home.name + "赢啦！";
+      const reason = { manual: "", supply: "棋子都下完啦！", blocked: "双方都不能再下啦！" }[game.endReason];
+      status.textContent = `${reason}你吃了 ${yours} 颗，${home.name}吃了 ${theirs} 颗。${winner}`;
+    } else if (!started) {
+      status.textContent = "选好棋盘大小就可以开始啦。黑子先下！";
+    } else {
+      const skipped = game.skipped ? `${owner(game.skipped)}这回合无子可下。` : "";
+      const captured = game.lastCapture ?? {};
+      const message = Object.keys(colors)
+        .filter((color) => captured[color])
+        .map((color) => `${colors[color]}吃了 ${captured[color]} 颗`)
+        .join("，");
+      status.textContent = (message ? message + "。" : "") + skipped +
+        (playerTurn ? "轮到你啦，点一个交叉点。" : "轮到" + home.name + "下棋啦！");
+    }
+  }
+
+  function showDifficulty() {
+    const difficulty = difficultySelect.value;
+    difficultyHint.textContent = home.name + difficultyHints[difficulty] +
+      " 赢一局得 " + goRewards[difficulty] + " 条小鱼干。";
+  }
+
+  function reset() {
+    clearTimeout(catTimer);
+    started = false;
+    tabIndex = 0;
+    size = Number(sizeSelect.value);
+    game = createCaptureGame(size);
+    showDifficulty();
+    boardElement.style.setProperty("--go-size", size);
+    boardElement.setAttribute("aria-label", `${size} 乘 ${size} 围棋棋盘`);
+    const fragment = document.createDocumentFragment();
+    points = game.board.map((_, i) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "go-point";
+      button.dataset.index = i;
+      button.tabIndex = i === 0 ? 0 : -1;
+      if (i % size === 0) button.classList.add("go-left");
+      if (i % size === size - 1) button.classList.add("go-right");
+      if (i < size) button.classList.add("go-top");
+      if (i >= size * (size - 1)) button.classList.add("go-bottom");
+      const stone = document.createElement("span");
+      stone.className = "go-stone";
+      stone.setAttribute("aria-hidden", "true");
+      button.append(stone);
+      fragment.append(button);
+      return { button, stone };
+    });
+    boardElement.replaceChildren(fragment);
+    render();
+  }
+
+  function nextTurn() {
+    render();
+    if (game.endReason) {
+      const diff = game.captures[player] - game.captures[goOpponent(player)];
+      status.textContent += home.record("go", diff > 0 ? "player" : diff < 0 ? "cat" : "draw", { difficulty: difficultySelect.value });
+      rematch.focus({ preventScroll: true });
+    } else if (game.turn !== player) {
+      catTimer = setTimeout(() => {
+        if (dialog.open && playing()) placeStone(game.pickMove(difficultySelect.value));
+      }, 450);
+    }
+  }
+
+  function placeStone(index) {
+    if (!game.play(index)) return;
+    home.stone();
+    nextTurn();
+  }
+
+  function finish() {
+    if (!playing()) return;
+    clearTimeout(catTimer);
+    game.finish();
+    nextTurn();
+  }
+
+  for (const pick of get("go-setup").querySelectorAll("[data-go-color]")) {
+    pick.addEventListener("click", () => {
+      player = pick.dataset.goColor;
+      reset();
+      dialog.showModal();
+    });
+  }
+  sizeSelect.addEventListener("change", reset);
+  difficultySelect.addEventListener("change", showDifficulty);
+  startGame.addEventListener("click", () => {
+    started = true;
+    nextTurn();
+    points[tabIndex].button.focus({ preventScroll: true });
+  });
+  endGame.addEventListener("click", finish);
+  rematch.addEventListener("click", () => {
+    reset();
+    sizeSelect.focus();
+  });
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => clearTimeout(catTimer));
+  dialog.addEventListener("cancel", (event) => {
+    if (!playing()) return;
+    event.preventDefault();
+    finish();
+  });
+
+  boardElement.addEventListener("click", (event) => {
+    const point = event.target.closest(".go-point");
+    if (!point || !playing() || game.turn !== player) return;
+    placeStone(Number(point.dataset.index));
+  });
+  boardElement.addEventListener("focusin", (event) => {
+    const point = event.target.closest(".go-point");
+    if (!point) return;
+    points[tabIndex].button.tabIndex = -1;
+    tabIndex = Number(point.dataset.index);
+    point.tabIndex = 0;
+  });
+  boardElement.addEventListener("keydown", (event) => {
+    let next = tabIndex;
+    if (event.key === "ArrowUp" && next >= size) next -= size;
+    else if (event.key === "ArrowDown" && next < points.length - size) next += size;
+    else if (event.key === "ArrowLeft" && next % size > 0) next--;
+    else if (event.key === "ArrowRight" && next % size < size - 1) next++;
+    else return;
+    event.preventDefault();
+    points[next].button.focus();
+  });
+}
+
+function showScreen(next) {
+  if (screen === next) return;
+  const lobbyButton = { go: goStart, ttt: tttStart }[screen] ??
+    (screen.startsWith("fortune") ? fortuneStart : start);
+  if (screen === "ttt") ticTacToe.stop();
+  screen = next;
+  const isFortune = next.startsWith("fortune");
+  const inMatch = next === "rps" || next === "fortune";
+  stage.dataset.game = isFortune ? "fortune" : next;
+  stage.dataset.mood = "happy";
+  get("lobby").hidden = next !== "lobby";
+  get("care").hidden = next !== "lobby";
+  get("fortune-setup").hidden = next !== "fortune-setup";
+  get("ttt-game").hidden = next !== "ttt";
+  get("go-setup").hidden = next !== "go";
+  get("match").hidden = !inMatch;
+  get("fortune-prompt").hidden = next !== "fortune";
+  get("fortune-subject-card").hidden = next !== "fortune";
+  get("choices").hidden = false;
+  fortuneRestart.hidden = true;
+  scoreboard.hidden = next !== "rps";
+  reset.hidden = next !== "rps";
+  intro.hidden = inMatch;
+
+  if (next === "rps") {
+    heading.innerHTML = "石头<br><span>剪刀布</span>";
+    stageTag.textContent = "正在对战";
+    moveTitle.textContent = "轮到你出招啦";
+    renderRound();
+    heading.focus();
+  } else if (isFortune) {
+    heading.innerHTML = "算命<br><span>大师</span>";
+    stageTag.textContent = home.name + "的占卜屋";
+    if (next === "fortune-setup") {
+      intro.textContent = "出得一样的时候，" + home.name + "就会告诉你算到了哪一句。";
+      bubble.textContent = "你想算什么呀？";
+      fortuneInput.focus();
+    } else {
+      get("fortune-subject").textContent = fortune.phrase;
+      renderFortuneRound();
+      moveTitle.focus();
+    }
+  } else if (next === "ttt") {
+    heading.innerHTML = "一起来<br><span>下井字棋</span>";
+    stageTag.textContent = home.name + "的棋桌";
+    intro.textContent = "谁先连成三个，谁就赢！";
+    ticTacToe.open();
+    get("ttt-title").focus();
+  } else if (next === "go") {
+    heading.innerHTML = "一起来<br><span>下围棋</span>";
+    stageTag.textContent = home.name + "的围棋桌";
+    intro.textContent = `每人 ${GO_STONES_PER_COLOR} 颗，比比谁吃的棋子多。`;
+    bubble.textContent = "你想用黑子还是白子？";
+    get("go-setup-title").focus();
+  } else {
+    heading.innerHTML = homeHeading;
+    intro.innerHTML = homeIntro;
+    showPetGreeting(home.name);
+    bubble.textContent = "来玩吧，喵！";
+    lobbyButton.focus();
+  }
+}
+
+function play(player) {
+  const isFortune = screen === "fortune";
+  if ((screen !== "rps" && !isFortune) || duel.open || afterDuel || (isFortune && fortune.complete)) return;
+  const cat = moveIds[Math.floor(Math.random() * moveIds.length)];
+  const winner = player === cat ? "draw" : moves[player].beats === cat ? "player" : "cat";
+  const line = isFortune ? fortuneLine(fortune.index) : "";
+  const coat = getComputedStyle(stage);
+  const pet = {
+    name: home.name,
+    paw: coat.getPropertyValue("--paws").trim() || "#ffac65",
+    stripe: coat.getPropertyValue("--rings").trim() || "#c46b38",
+  };
+  const draw = (progress) => drawDuel(progress, player, cat, moves[player].label, moves[cat].label, pet);
+
+  cancelAnimationFrame(duelFrame);
+  delete duel.dataset.winner;
+  duel.dataset.game = isFortune ? "fortune" : "rps";
+  duel.dataset.mood = "happy";
+  duelReaction.textContent = isFortune ? `${home.name}说：${line}` : "来和" + home.name + "比一比！";
+  duelMoves.textContent = "";
+  duelOutcome.textContent = "";
+  again.textContent = "再玩一局";
+  again.disabled = true;
+  draw(reducedMotion.matches ? 1 : 0);
+  duel.showModal();
+  duelMoves.textContent = describeMoves(player, cat);
+
+  function finish() {
+    duelFrame = null;
+    if (!duel.open) return;
+    if (isFortune) {
+      const same = winner === "draw";
+      fortune.complete = same;
+      duel.dataset.mood = same ? "draw" : "happy";
+      duel.dataset.winner = same ? "player" : "draw";
+      duelReaction.textContent = same ? "一样！算出来啦！" : `${home.name}说：${line}`;
+      duelOutcome.textContent = same ? fortuneResult(line) : "不一样，接着算！";
+      again.textContent = same ? "看看结果" : "下一回合";
+      afterDuel = () => {
+        if (!same) fortune.index++;
+        renderFortuneRound();
+        if (same) fortuneRestart.focus();
+      };
+    } else {
+      round = { player, cat, winner };
+      scores[winner]++;
+      renderRound();
+      const reaction = reactions[winner];
+      duel.dataset.mood = reaction.mood;
+      duelReaction.textContent = reaction.line;
+      duel.dataset.winner = winner;
+      duelOutcome.textContent = reaction.result + home.record("rps", winner);
+    }
+    again.disabled = false;
+    again.focus({ preventScroll: true });
+  }
+
+  if (reducedMotion.matches) {
+    finish();
+    return;
+  }
+
+  let startTime;
+  function animate(now) {
+    if (!duel.open) return;
+    startTime ??= now;
+    const elapsed = now - startTime;
+    draw(Math.min(elapsed / 360, 1));
+    if (elapsed < 670) {
+      duelFrame = requestAnimationFrame(animate);
+    } else {
+      finish();
+    }
+  }
+  duelFrame = requestAnimationFrame(animate);
+}
+
+start.addEventListener("click", () => showScreen("rps"));
+fortuneStart.addEventListener("click", () => showScreen("fortune-setup"));
+tttStart.addEventListener("click", () => showScreen("ttt"));
+goStart.addEventListener("click", () => showScreen("go"));
+fortuneRestart.addEventListener("click", () => {
+  showScreen("fortune-setup");
+  fortuneInput.select();
+});
+for (const id of ["home-button", "back-button", "fortune-back", "ttt-back", "go-back"]) {
+  get(id).addEventListener("click", () => showScreen("lobby"));
+}
+get("fortune-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const phrase = fortuneInput.value.trim();
+  if (!phrase) {
+    fortuneInput.setCustomValidity("请先输入一个短语。");
+    fortuneInput.reportValidity();
+    return;
+  }
+  fortune = { phrase, index: 0, complete: false };
+  showScreen("fortune");
+});
+fortuneInput.addEventListener("input", () => fortuneInput.setCustomValidity(""));
+get("rules-button").addEventListener("click", () => {
+  get("rules-home").hidden = screen !== "lobby";
+  get("rules-rps").hidden = screen !== "lobby" && screen !== "rps";
+  get("rules-fortune").hidden = screen !== "lobby" && !screen.startsWith("fortune");
+  get("rules-ttt").hidden = screen !== "lobby" && screen !== "ttt";
+  get("rules-go").hidden = screen !== "lobby" && screen !== "go";
+  get("rules").showModal();
+});
+duel.addEventListener("cancel", (event) => {
+  if (again.disabled) event.preventDefault();
+});
+duel.addEventListener("close", () => {
+  if (!duel.open) {
+    cancelAnimationFrame(duelFrame);
+    duelFrame = null;
+    const callback = afterDuel;
+    afterDuel = null;
+    callback?.();
+  }
+});
+for (const choice of choices) {
+  choice.addEventListener("click", () => play(choice.dataset.move));
+}
+reset.addEventListener("click", () => {
+  for (const player of Object.keys(scores)) scores[player] = 0;
+  round = null;
+  choices[0].focus({ preventScroll: true });
+  renderRound();
+});
+
+</script>
+</body>
+</html>
